@@ -54,5 +54,16 @@
       "credit": "",
       "note": "Added 2026-12-03 on owner request. DISABLED until: rules/reference file seen (locked behind join), full playlist URL known, GTA 6 vs GTA V clarified, pipeline supports YouTube-playlist source + TikTok posting."
     }
+  ],
+  "music_campaigns": [
+    {
+      "name": "gta6-1am-music",
+      "enabled": false,
+      "since": "2026-12-03",
+      "campaign": "GTA VI \"1 AM\" Music Campaign (Music Promo Clippers, Content Rewards) - YouTube $0.25/1K, TikTok/IG $0.20/1K, X $1.50/1K",
+      "submit_url": "https://contentrewards.com/c/campaigns/7f509170-f92d-4e4d-9256-248d5c1abee3",
+      "rule": "Use the official audio of the song '1 AM' and show artist + song name on screen in GTA clips.",
+      "note": "Not a clip source. DISABLED until: artist name + official audio known (reference file locked behind join); needs own gameplay clips without the streamer's audio (conflicts with Boeshi campaign mode which must keep original audio)."
+    }
   ]
 }
