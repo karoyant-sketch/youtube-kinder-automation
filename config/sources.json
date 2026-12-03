@@ -39,6 +39,20 @@
         0.21,
         0.265
       ]
+    },
+    {
+      "name": "arthurtv",
+      "platform": "youtube",
+      "login": "",
+      "mode": "campaign",
+      "enabled": false,
+      "since": "2026-12-03",
+      "campaign": "ArthurTV - GTA Clips ($1.50 per 1K views, TikTok, Content Rewards)",
+      "submit_url": "https://contentrewards.com/c/campaigns/6e9ca548-f36c-42c2-abc0-61f89b4b53ba",
+      "clip_source": "YouTube playlist from campaign page (link on public page looks cut off: list=PLV__4Y8TzIQ8...)",
+      "required_hashtags": [],
+      "credit": "",
+      "note": "Added 2026-12-03 on owner request. DISABLED until: rules/reference file seen (locked behind join), full playlist URL known, GTA 6 vs GTA V clarified, pipeline supports YouTube-playlist source + TikTok posting."
     }
   ]
 }
