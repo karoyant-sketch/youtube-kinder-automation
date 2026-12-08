@@ -171,7 +171,7 @@
     const sc = new Scene(o.t0, o.t1, '#0B0B0F', { trans: o.trans === undefined ? 'wipe' : o.trans, tc: '#FFC531' });
     const bg = (o.image || o.video) ? bgMedia(sc, o, 10, .55) : null;
     const stripes = [0, 1, 2].map(i => mk(sc.el, `<div style="width:2400px;height:${[120, 40, 16][i]}px;background:${['#FFC531', '#fff', '#FFC531'][i]}"></div>`, -240, 640 + [0, 150, 220][i], { }));
-    const num = mk(sc.el, `<div style="font:900 64px ${FONT};color:#111;letter-spacing:6px">${esc(o.label || 'PART ' + (o.n || ''))}</div>`, 140, 660);
+    const num = mk(sc.el, `<div style="font:900 64px ${FONT};color:#111;letter-spacing:6px;background:#FFC531;padding:4px 18px;border-radius:8px">${esc(o.label || 'PART ' + (o.n || ''))}</div>`, 140, 548);
     const title = textBox(sc, A(o.title), 140, 520, 1600, { ay: 1, style: `font:900 120px/1.0 ${FONT};color:#fff;letter-spacing:-3px;text-shadow:0 4px 0 #666,0 20px 50px rgba(0,0,0,.6)` });
     const br = brand(sc);
     sc.update = t => {
