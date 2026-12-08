@@ -287,17 +287,19 @@ THUMB_HTML = """<!doctype html><html><head><meta charset="utf-8"><style>
 body{width:1280px;height:720px;overflow:hidden;background:#000;font-family:'T',sans-serif}
 .bg{position:absolute;inset:0;background:url(%(bg)s) center/cover;filter:saturate(1.45) contrast(1.15) brightness(1.05);transform:scale(1.04)}
 .vig{position:absolute;inset:0;background:radial-gradient(ellipse at 70%% 50%%,transparent 35%%,rgba(0,0,0,.75) 100%%),linear-gradient(90deg,rgba(0,0,0,.75) 0%%,rgba(0,0,0,.15) 55%%,transparent 70%%)}
-.txt{position:absolute;left:46px;top:50%%;transform:translateY(-50%%) rotate(-3deg);width:760px;font-weight:900;font-size:%(size)spx;line-height:.98;
+.txt{position:absolute;left:46px;top:52%%;transform:translateY(-50%%) rotate(-3deg);width:720px;font-weight:900;font-size:%(size)spx;line-height:.98;
   color:#fff;text-transform:uppercase;letter-spacing:-2px;-webkit-text-stroke:10px #000;paint-order:stroke fill;
   text-shadow:0 6px 0 #000,0 12px 30px rgba(0,0,0,.8)}
 .txt span{color:#FFD400}
-.badge{position:absolute;right:40px;top:34px;background:#E0161B;color:#fff;font-weight:900;font-size:58px;padding:6px 26px;border-radius:14px;
+.ava{position:absolute;right:-30px;bottom:-10px;height:700px;filter:drop-shadow(0 0 0 #fff) drop-shadow(6px 0 0 #fff) drop-shadow(-6px 0 0 #fff) drop-shadow(0 -6px 0 #fff) drop-shadow(0 18px 30px rgba(0,0,0,.7));transform:rotate(%(arot2)sdeg)}
+.badge{position:absolute;left:46px;top:34px;background:#E0161B;color:#fff;font-weight:900;font-size:58px;padding:6px 26px;border-radius:14px;
   transform:rotate(6deg);border:6px solid #fff;box-shadow:0 10px 30px rgba(0,0,0,.6);text-transform:uppercase}
-.arrow{position:absolute;right:250px;bottom:110px;width:400px;height:160px;transform:rotate(%(arot)sdeg);filter:drop-shadow(0 6px 0 #000) drop-shadow(0 10px 20px rgba(0,0,0,.6))}
-.ring{position:absolute;right:120px;top:190px;width:300px;height:300px;border:12px solid #E0161B;border-radius:50%%;box-shadow:0 0 0 6px #fff,0 10px 30px rgba(0,0,0,.6)}
+.arrow{position:absolute;left:560px;bottom:70px;width:300px;height:120px;transform:rotate(%(arot)sdeg);filter:drop-shadow(0 6px 0 #000) drop-shadow(0 10px 20px rgba(0,0,0,.6))}
+.ring{position:absolute;left:520px;top:120px;width:300px;height:300px;border:12px solid #E0161B;border-radius:50%%;box-shadow:0 0 0 6px #fff,0 10px 30px rgba(0,0,0,.6)}
 .brand{position:absolute;left:46px;bottom:30px;color:#fff;font-weight:900;font-size:28px;letter-spacing:4px;opacity:.9;-webkit-text-stroke:4px #000;paint-order:stroke fill}
 </style></head><body><div class="bg"></div><div class="vig"></div>
-%(ring)s%(arrow)s<div class="txt">%(text)s</div>%(badge)s<div class="brand">APEZONE</div></body></html>"""
+%(ring)s%(arrow)s%(ava)s<div class="txt">%(text)s</div>%(badge)s<div class="brand">APEZONE</div></body></html>"""
+AVATAR = P.ROOT / "assets/brand/avatar_cutout.png"   # channel avatar (ApeZone ape), background removed
 ARROW = '<svg class="arrow" viewBox="0 0 300 120"><path d="M10 50 H200 V15 L290 60 L200 105 V70 H10 Z" fill="#E0161B" stroke="#fff" stroke-width="8"/></svg>'
 
 
@@ -320,7 +322,11 @@ def thumbnail(job, img, clips, work):
         "size": 150 if n <= 12 else 120 if n <= 20 else 96,
         "badge": f'<div class="badge">{spec["badge"]}</div>' if spec.get("badge") else "",
         "arrow": ARROW if spec.get("arrow") else "", "arot": {"left": 180, "up": -60, "down": 60}.get(spec.get("arrow"), 0),
-        "ring": '<div class="ring"></div>' if spec.get("ring") else ""}
+        "ring": '<div class="ring"></div>' if spec.get("ring") else "",
+        "ava": '<img class="ava" src="avatar.png">' if AVATAR.exists() and spec.get("avatar", True) else "",
+        "arot2": spec.get("avatar_tilt", -4)}
+    if AVATAR.exists():
+        shutil.copy(AVATAR, work / "avatar.png")
     page = work / "thumb.html"
     page.write_text(html)
     out = work / "thumbnail.png"
