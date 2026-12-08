@@ -1,23 +1,30 @@
 {
- "video_id": "test-rdr2-1",
+ "video_id": "test-rdr2-2",
  "test": true,
- "youtube_title": "TEST - Red Dead Redemption 2 (render test)",
+ "youtube_title": "TEST 2 - Red Dead Redemption 2 (clips + captions)",
  "description": "Render test, do not publish.",
  "tags": "test",
- "credits": "Images: Rockstar Games via Steam store page",
+ "credits": "Footage & images: Rockstar Games (official trailer / Steam store page)",
  "images": {
-  "hdr": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/header.jpg",
-  "s1": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/ss_66b553f4c209476d3e4ce25fa4714002cc914c4f.1920x1080.jpg",
-  "s2": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/ss_bac60bacbf5da8945103648c08d27d5e202444ca.1920x1080.jpg",
-  "s3": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/ss_668dafe477743f8b50b818d5bbfcec669e9ba93e.1920x1080.jpg",
-  "s4": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/ss_4ce07ae360b166f0f650e9a895a3b4b7bf15e34f.1920x1080.jpg"
+  "hdr": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/header.jpg"
+ },
+ "clips": {
+  "tr": "https://video.akamai.steamstatic.com/store_trailers/1174180/254598/21d07c59fad9b1e8c55bbdc4f27ee62be2ebd7f6/1750634152/dash_h264.mpd"
+ },
+ "thumbnail": {
+  "clip": "tr",
+  "at": 31,
+  "text": "Still the *BEST* open world?",
+  "badge": "2026",
+  "arrow": "right"
  },
  "sections": [
   {
    "text": "[excited] Red Dead Redemption 2 came out in 2018, and people still argue it's the best open world Rockstar ever made.",
    "scene": {
     "type": "gameTitle",
-    "image": "s1",
+    "clip": "tr",
+    "from": 6,
     "cover": "hdr",
     "kicker": "Deep dive",
     "title": "Red Dead *Redemption 2*",
@@ -33,18 +40,30 @@
    "text": "It's 1899. The Wild West is dying, and you're Arthur Morgan, riding with the Van der Linde gang.",
    "scene": {
     "type": "shot",
-    "image": "s2",
+    "clip": "tr",
+    "from": 18,
     "kicker": "The setup",
     "title": "1899. The end of the *outlaw era*",
     "caption": "You play Arthur Morgan of the Van der Linde gang",
-    "credit": "Image: Rockstar Games / Steam"
+    "credit": "Footage: Rockstar Games"
    }
   },
   {
-   "text": "Three things make it stick. Towns that feel lived in, an honor system that tracks how you treat people, and a world that just keeps going without you.",
+   "text": "Part two. Why it sticks.",
+   "scene": {
+    "type": "chapter",
+    "label": "PART 2",
+    "title": "Why it *sticks*",
+    "clip": "tr",
+    "from": 28
+   }
+  },
+  {
+   "text": "Towns that feel lived in, an honor system that tracks how you treat people, and a world that just keeps going without you.",
    "scene": {
     "type": "facts",
-    "image": "s3",
+    "clip": "tr",
+    "from": 34,
     "title": "Why it works",
     "items": [
      "Towns that feel *lived in*",
@@ -57,12 +76,10 @@
    "text": "[curious] So here's the real question. Can GTA 6 top it?",
    "scene": {
     "type": "statement",
-    "image": "s4",
+    "clip": "tr",
+    "from": 44,
     "text": "Can *GTA 6* top this?"
    }
   }
- ],
- "rev": "c",
- "done": true,
- "duration": 31.6
+ ]
 }

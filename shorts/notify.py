@@ -35,6 +35,26 @@ def _telegram(text: str) -> bool:
     return r.ok
 
 
+
+def telegram_photo(path, caption=""):
+    """Send an image (e.g. a thumbnail) to the owner's Telegram chat; returns True on success."""
+    token = os.environ.get("TELEGRAM_BOT_TOKEN")
+    if not token:
+        return False
+    api = f"https://api.telegram.org/bot{token}"
+    chat = os.environ.get("TELEGRAM_CHAT_ID")
+    if not chat:
+        updates = requests.get(f"{api}/getUpdates", timeout=30).json().get("result", [])
+        chats = [u["message"]["chat"]["id"] for u in updates if "message" in u]
+        if not chats:
+            return False
+        chat = chats[-1]
+    with open(path, "rb") as f:
+        r = requests.post(f"{api}/sendDocument", data={"chat_id": chat, "caption": caption[:1000]},
+                          files={"document": (os.path.basename(path), f, "image/png")}, timeout=120)
+    print("Telegram photo sent" if r.ok else f"Telegram photo failed: {r.status_code}")
+    return r.ok
+
 def _whatsapp(text: str) -> bool:
     phone, key = os.environ.get("WHATSAPP_PHONE"), os.environ.get("CALLMEBOT_APIKEY")
     if not phone or not key:

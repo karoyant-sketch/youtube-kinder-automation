@@ -40,7 +40,7 @@ jobs:
         run: |
           ffmpeg -version | head -1
           ffmpeg -hide_banner -h filter=scale | grep -E "in_transfer|out_primaries|perceptual" | head -5
-          pip install -q requests
+          pip install -q requests yt-dlp
           python -X utf8 .claude/skills/adu-motion-video/scripts/pipeline.py setup
           python -X utf8 .claude/skills/adu-motion-video/scripts/pipeline.py doctor
       - run: python shorts/video/make_video.py
@@ -49,5 +49,5 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add state/video_job.json || true
+          git add state/video_job.json output/thumbnails || true
           git diff --cached --quiet || (git commit -m "ApeZone Video results [skip ci]" && git pull --rebase -q && git push)

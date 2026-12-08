@@ -9,6 +9,9 @@ state/video_job.json (written by the daily Claude session):
   "video_id": "2026-12-09-gta6-map",            # unique, used for idempotency
   "youtube_title": "...", "description": "...", "tags": "a,b,c",
   "images": {"key": "https://official/press/or/steam/screenshot.jpg", ...},
+  "clips": {"key": "https://video.akamai.steamstatic.com/.../dash_h264.mpd", ...},   # official trailers (Steam DASH/HLS/mp4)
+     -> any scene may use "clip": "key", "from": <second in that trailer> instead of / besides "image"
+  "thumbnail": {"clip": "key", "at": 12.5, "text": "IT'S *HUGE*", "badge": "NEW", "arrow": "right"}  # or "image": "key"
   "credits": "Images: Rockstar Games (official trailer/press), Steam store",   # optional
   "sections": [
     {"text": "narration for this scene (1-3 sentences)",
@@ -19,12 +22,15 @@ state/video_job.json (written by the daily Claude session):
     {"text": "...", "scene": {"type": "statement", "image": "key", "text": "..."}},
     {"text": "...", "scene": {"type": "number", "label": "...", "value": 70, "unit": "%", "sub": "..."}},
     {"text": "...", "scene": {"type": "compare", "left": {"title": "...", "items": []}, "right": {...}, "stamp": "..."}},
-    {"text": "...", "scene": {"type": "checklist", "title": "...", "items": ["a", "b"]}}
+    {"text": "...", "scene": {"type": "checklist", "title": "...", "items": ["a", "b"]}},
+    {"text": "...", "scene": {"type": "chapter", "label": "PART 2", "title": "...", "clip": "key", "from": 40}}
   ]
 }
 """
+import base64
 import json
 import os
+import re
 import pathlib
 import shutil
 import subprocess
@@ -35,12 +41,14 @@ import requests
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 import pipeline as P  # noqa: E402
-from notify import notify  # noqa: E402
+from notify import notify, telegram_photo  # noqa: E402
 
 SKILL = P.ROOT / ".claude/skills/adu-motion-video"
 PL = [sys.executable, "-X", "utf8", str(SKILL / "scripts/pipeline.py")]
 JOB_F = P.ROOT / "state/video_job.json"
 GAP = 0.35          # pause between sections (s)
+FPS_CLIP = 30
+MIN_LEN, MAX_LEN = 180, 480   # owner wants 3-8 minute videos
 TAIL = 1.2          # end card hold
 
 
@@ -57,6 +65,105 @@ def sh(cmd, **kw):
 def dur(path):
     return float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
                                  str(path)], capture_output=True, text=True, check=True).stdout)
+
+
+TAG = re.compile(r"\[[^\]]*\]")
+
+
+def tts(text, out):
+    """ElevenLabs TTS with character timestamps -> [(word, start, end)]. Falls back to plain TTS."""
+    try:
+        r = requests.post(f"https://api.elevenlabs.io/v1/text-to-speech/{P.VOICE_ID}/with-timestamps",
+                          headers={"xi-api-key": os.environ["ELEVENLABS_API_KEY"]},
+                          json={"text": text, "model_id": "eleven_v3"}, timeout=240)
+        r.raise_for_status()
+        d = r.json()
+        out.write_bytes(base64.b64decode(d["audio_base64"]))
+        al = d.get("normalized_alignment") or d.get("alignment") or {}
+        chars, st, en = al.get("characters", []), al.get("character_start_times_seconds", []), al.get("character_end_times_seconds", [])
+        words, cur, ws, we, depth = [], "", None, None, 0
+        for c, a, b in zip(chars, st, en):
+            if c == "[":
+                depth += 1; continue
+            if c == "]":
+                depth = max(0, depth - 1); continue
+            if depth:
+                continue
+            if c.isspace():
+                if cur.strip():
+                    words.append((cur.strip(), ws, we))
+                cur, ws = "", None
+                continue
+            cur += c; ws = a if ws is None else ws; we = b
+        if cur.strip():
+            words.append((cur.strip(), ws, we))
+        if words:
+            return words
+    except Exception as e:  # noqa: BLE001
+        print("timestamps TTS failed, falling back:", e)
+    P.elevenlabs(text, out)
+    plain = TAG.sub("", text).split()
+    total, d = sum(len(w) + 1 for w in plain) or 1, dur(out)
+    words, acc = [], 0.0
+    for w in plain:
+        a = acc / total * d; acc += len(w) + 1
+        words.append((w, a, acc / total * d))
+    return words
+
+
+def caption_groups(words, max_words=4, max_chars=26):
+    """words with absolute times -> caption chunks for the overlay."""
+    groups, cur = [], []
+    for w in words:
+        cur.append(w)
+        n = sum(len(x[0]) + 1 for x in cur)
+        if len(cur) >= max_words or n >= max_chars or w[0][-1:] in ".,!?;:":
+            groups.append(cur); cur = []
+    if cur:
+        groups.append(cur)
+    out = []
+    for i, g in enumerate(groups):
+        t1 = groups[i + 1][0][1] if i + 1 < len(groups) else g[-1][2] + .4
+        out.append({"t0": round(g[0][1] - .05, 3), "t1": round(min(t1, g[-1][2] + .6), 3),
+                    "words": [[re.sub(r"[*_]", "", w), round(a, 3), round(b, 3)] for w, a, b in g]})
+    return out
+
+
+def fetch_clips(clips, folder):
+    out = {}
+    folder.mkdir(parents=True, exist_ok=True)
+    for key, url in (clips or {}).items():
+        dst = folder / f"{key}.mp4"
+        sh(["yt-dlp", "-q", "--no-playlist", "-f", "bv*[height<=1080][vcodec^=avc]/bv*[height<=1080]/best[height<=1080]",
+            "--remux-video", "mp4", "-o", dst, url])
+        out[key] = dst
+    return out
+
+
+_CROP = {}
+
+
+def crop_of(src):
+    """Detect letterbox bars once per clip -> 'crop=w:h:x:y,' (or '')."""
+    if src not in _CROP:
+        r = subprocess.run(["ffmpeg", "-hide_banner", "-ss", "5", "-i", str(src), "-t", "20", "-vf", "cropdetect=24:2:0",
+                            "-f", "null", "-"], capture_output=True, text=True)
+        m = re.findall(r"crop=(\d+):(\d+):(\d+):(\d+)", r.stderr)
+        _CROP[src] = ""
+        if m:
+            w, h, x, y = map(int, m[-1])
+            if w >= 640 and h >= 300:
+                _CROP[src] = f"crop={w}:{h}:{x}:{y},"
+    return _CROP[src]
+
+
+def clip_frames(src, start, seconds, dst):
+    dst.mkdir(parents=True, exist_ok=True)
+    sh(["ffmpeg", "-loglevel", "error", "-y", "-stream_loop", "-1", "-ss", f"{max(0, start):.2f}", "-i", src,
+        "-t", f"{seconds + .5:.2f}", "-an", "-vf",
+        f"{crop_of(src)}fps={FPS_CLIP},scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720",
+        "-q:v", "4", dst / "f_%04d.jpg"])
+    return len(list(dst.glob("f_*.jpg")))
 
 
 def fetch_images(images, assets):
@@ -87,9 +194,11 @@ def spread(t0, t1, n, lead=.6, tail=.8):
     return [round(t0 + lead + span * i / max(1, n), 2) for i in range(n)]
 
 
-def scene_js(sc, t0, t1, img):
+def scene_js(sc, t0, t1, img, video=None):
     kind = sc.get("type", "shot")
-    o = {k: v for k, v in sc.items() if k != "type"}
+    o = {k: v for k, v in sc.items() if k not in ("type", "clip", "from")}
+    if video:
+        o["video"] = video
     o.update(t0=round(t0, 2), t1=round(t1, 2))
     if t0 == 0:
         o["trans"] = None
@@ -120,22 +229,32 @@ def build(job, work):
     shutil.copy(HERE / "game_templates.js", proj / "game_templates.js")
     html = (proj / "index.html").read_text()
     html = html.replace('<script src="templates.js"></script>',
-                        '<script src="templates.js"></script>\n<script src="game_templates.js"></script>')
+                        '<script src="templates.js"></script>\n<script src="captions.js"></script>\n<script src="game_templates.js"></script>')
     (proj / "index.html").write_text(html)
     img = fetch_images(job.get("images", {}), proj / "assets")
+    clips = fetch_clips(job.get("clips", {}), work / "clips")
 
-    # narration per section -> timeline
+    # narration per section -> timeline (+ word timings for captions)
     vo = work / "vo"; vo.mkdir()
-    parts, t, scenes = [], 0.4, []
+    parts, t, scenes, words = [], 0.4, [], []
     for i, sec in enumerate(job["sections"]):
         mp3 = vo / f"{i:03d}.mp3"
-        P.elevenlabs(sec["text"], mp3)
+        ws = tts(sec["text"], mp3)
         d = dur(mp3)
         parts.append((mp3, t))
-        t1 = t + d + GAP
-        scenes.append(scene_js(sec["scene"], 0 if i == 0 else t, t1, img))
+        words += [(w, t + a, t + b) for w, a, b in ws]
+        t0, t1 = (0 if i == 0 else t), t + d + GAP
+        if i == len(job["sections"]) - 1:
+            t1 += TAIL          # last scene holds through the end card
+        video = None
+        sc = sec["scene"]
+        if sc.get("clip") in clips:
+            n = clip_frames(clips[sc["clip"]], float(sc.get("from", 0)), t1 - t0, proj / "sc" / f"s{i:03d}")
+            video = {"dir": f"s{i:03d}", "n": n, "fps": FPS_CLIP}
+        scenes.append(scene_js(sc, t0, t1, img, video))
         t = t1
-    end = round(t + TAIL, 2)
+    end = round(t, 2)
+    (proj / "captions.js").write_text("window.CAPTIONS = " + json.dumps(caption_groups(words), ensure_ascii=False) + ";\n")
     # mix the narration into one 48k stereo voice.wav at the planned offsets
     inputs, chains = [], []
     for n, (mp3, at) in enumerate(parts):
@@ -159,7 +278,54 @@ def build(job, work):
     a = audio.read_text()
     a = a.replace("MUSIC = dict(mode='track', path='', offset=None)", "MUSIC = dict(mode='none')")
     audio.write_text(a)
-    return proj, end
+    return proj, end, img, clips
+
+
+THUMB_HTML = """<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:'T';font-weight:100 900;src:url(%(font)s)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1280px;height:720px;overflow:hidden;background:#000;font-family:'T',sans-serif}
+.bg{position:absolute;inset:0;background:url(%(bg)s) center/cover;filter:saturate(1.45) contrast(1.15) brightness(1.05);transform:scale(1.04)}
+.vig{position:absolute;inset:0;background:radial-gradient(ellipse at 70%% 50%%,transparent 35%%,rgba(0,0,0,.75) 100%%),linear-gradient(90deg,rgba(0,0,0,.75) 0%%,rgba(0,0,0,.15) 55%%,transparent 70%%)}
+.txt{position:absolute;left:46px;top:50%%;transform:translateY(-50%%) rotate(-3deg);width:760px;font-weight:900;font-size:%(size)spx;line-height:.98;
+  color:#fff;text-transform:uppercase;letter-spacing:-2px;-webkit-text-stroke:10px #000;paint-order:stroke fill;
+  text-shadow:0 6px 0 #000,0 12px 30px rgba(0,0,0,.8)}
+.txt span{color:#FFD400}
+.badge{position:absolute;right:40px;top:34px;background:#E0161B;color:#fff;font-weight:900;font-size:58px;padding:6px 26px;border-radius:14px;
+  transform:rotate(6deg);border:6px solid #fff;box-shadow:0 10px 30px rgba(0,0,0,.6);text-transform:uppercase}
+.arrow{position:absolute;right:250px;bottom:110px;width:400px;height:160px;transform:rotate(%(arot)sdeg);filter:drop-shadow(0 6px 0 #000) drop-shadow(0 10px 20px rgba(0,0,0,.6))}
+.ring{position:absolute;right:120px;top:190px;width:300px;height:300px;border:12px solid #E0161B;border-radius:50%%;box-shadow:0 0 0 6px #fff,0 10px 30px rgba(0,0,0,.6)}
+.brand{position:absolute;left:46px;bottom:30px;color:#fff;font-weight:900;font-size:28px;letter-spacing:4px;opacity:.9;-webkit-text-stroke:4px #000;paint-order:stroke fill}
+</style></head><body><div class="bg"></div><div class="vig"></div>
+%(ring)s%(arrow)s<div class="txt">%(text)s</div>%(badge)s<div class="brand">APEZONE</div></body></html>"""
+ARROW = '<svg class="arrow" viewBox="0 0 300 120"><path d="M10 50 H200 V15 L290 60 L200 105 V70 H10 Z" fill="#E0161B" stroke="#fff" stroke-width="8"/></svg>'
+
+
+def thumbnail(job, img, clips, work):
+    spec = job.get("thumbnail") or {}
+    if not spec.get("text"):
+        return None
+    bg = work / "thumb_bg.jpg"
+    if spec.get("clip") in clips:
+        sh(["ffmpeg", "-loglevel", "error", "-y", "-ss", str(spec.get("at", 5)), "-i", clips[spec["clip"]], "-frames:v", "1",
+            "-vf", crop_of(clips[spec["clip"]]) + "scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720", "-q:v", "2", bg])
+    elif spec.get("image") in img:
+        shutil.copy(work / "proj" / img[spec["image"]], bg)
+    else:
+        return None
+    text = re.sub(r"\*(.+?)\*", r"<span>\1</span>", spec["text"].replace("&", "&amp;").replace("<", "&lt;"))
+    n = len(re.sub(r"<[^>]+>", "", text))
+    html = THUMB_HTML % {
+        "font": (SKILL / "assets/fonts/NotoSansSC.ttf").as_uri(), "bg": bg.name, "text": text,
+        "size": 150 if n <= 12 else 120 if n <= 20 else 96,
+        "badge": f'<div class="badge">{spec["badge"]}</div>' if spec.get("badge") else "",
+        "arrow": ARROW if spec.get("arrow") else "", "arot": {"left": 180, "up": -60, "down": 60}.get(spec.get("arrow"), 0),
+        "ring": '<div class="ring"></div>' if spec.get("ring") else ""}
+    page = work / "thumb.html"
+    page.write_text(html)
+    out = work / "thumbnail.png"
+    sh(["node", HERE / "thumb.mjs", page, out])
+    return out
 
 
 def main():
@@ -170,7 +336,8 @@ def main():
     if need:
         fail("Es fehlen GitHub-Secrets: " + ", ".join(need))
     work = P.ROOT / "work/video"
-    proj, end = build(job, work)
+    proj, end, img, clips = build(job, work)
+    thumb = thumbnail(job, img, clips, work)
     stills = os.environ.get("STILLS_ONLY")
     if stills:
         sh([*PL, "stills", proj, ",".join(str(round(end * k / 10, 1)) for k in range(10))])
@@ -200,12 +367,20 @@ def main():
         "idempotency_key": f"apz-{job['video_id']}{job.get('rev', '')}",
         "contents": [{"youtube_title": job["youtube_title"][:100], "text": desc, "media_urls": [cdn],
                       "youtube_tags": job.get("tags", ""), "youtube_category_id": "20", "youtube_made_for_kids": False}]}})
+    if thumb:
+        keep = P.ROOT / "output/thumbnails" / f"{job['video_id']}.png"
+        keep.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(thumb, keep)
     job["done"] = True
     job["duration"] = round(end, 1)
     JOB_F.write_text(json.dumps(job, indent=1, ensure_ascii=False))
     notify(("🧪 TEST – NICHT veröffentlichen, nur ansehen & dann löschen!\n" if job.get("test") else "") +
            f"🎬 Neues ApeZone-Video ({int(end // 60)}:{int(end % 60):02d} min) als Entwurf in Postey "
-           f"(Post {post.get('post_id') or post.get('id')}):\n{job['youtube_title']}\n👉 In der Postey-App prüfen und veröffentlichen.")
+           f"(Post {post.get('post_id') or post.get('id')}):\n{job['youtube_title']}\n👉 In der Postey-App prüfen und veröffentlichen."
+           + ("\n🖼 Thumbnail kommt als nächste Nachricht – nach dem Veröffentlichen in YouTube Studio (App) unter Bearbeiten → Thumbnail hochladen." if thumb else "")
+           + (f"\n⚠️ Länge {end / 60:.1f} min liegt außerhalb 3–8 min." if not MIN_LEN <= end <= MAX_LEN else ""))
+    if thumb:
+        telegram_photo(str(thumb), f"Thumbnail: {job['youtube_title']}")
 
 
 if __name__ == "__main__":
