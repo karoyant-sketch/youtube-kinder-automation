@@ -39,6 +39,7 @@ jobs:
       - name: Install tools
         run: |
           ffmpeg -version | head -1
+          ffmpeg -hide_banner -h filter=scale | grep -E "in_transfer|out_primaries|perceptual" | head -5
           pip install -q requests
           python -X utf8 .claude/skills/adu-motion-video/scripts/pipeline.py setup
           python -X utf8 .claude/skills/adu-motion-video/scripts/pipeline.py doctor
