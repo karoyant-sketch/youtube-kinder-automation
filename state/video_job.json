@@ -62,5 +62,7 @@
    }
   }
  ],
- "rev": "c"
+ "rev": "c",
+ "done": true,
+ "duration": 31.6
 }
