@@ -106,6 +106,19 @@
       "credit": "",
       "allowed_footage": "ONLY IShowSpeed's stream of 2026-11-06, from 2:46:29 until the end. Anything else is rejected.",
       "note": "Owner joined 2026-12-09. DISABLED until the owner sends the 3 reference files (footage link + rules: hashtags, ad disclosure, credit, facecam). Pipeline needs a fixed-video source for this."
+    },
+    {
+      "name": "tjr",
+      "platform": "kick",
+      "login": "tjr",
+      "mode": "campaign",
+      "enabled": false,
+      "since": "2026-12-09",
+      "campaign": "Reach TJR $100,000 Clipping Campaign (Content Rewards) - $0.65/1K on YouTube/TikTok/Instagram, min payout $3.25, max $500",
+      "submit_url": "https://contentrewards.com/c/campaigns/a2730f07-3202-4e24-8b92-9d7a34e29383",
+      "required_hashtags": [],
+      "credit": "Clip: TJR - live on kick.com/tjr",
+      "note": "Owner joined 2026-12-09. DISABLED: recent streams are almost only casino gambling (Stake) and high-leverage day trading - not suitable for a gaming channel (YouTube gambling policy, German gambling-advertising law, young audience). Owner must decide; rules (4 reference files) not seen."
     }
   ],
   "music_campaigns": [
