@@ -23,7 +23,7 @@
       "platform": "twitch",
       "login": "darealboeshi",
       "mode": "campaign",
-      "enabled": true,
+      "enabled": false,
       "since": "2026-11-13",
       "campaign": "Boeshi GTA 6 Clipping (ClipLaunch, Content Rewards) - submit link within 30 min",
       "submit_url": "https://contentrewards.com/c/campaigns/5c01ecdb-a148-4489-ba26-5aadbbb5bf69",
@@ -32,7 +32,7 @@
         "#GTA6"
       ],
       "credit": "Clip: Boeshi - live on twitch.tv/darealboeshi",
-      "note": "Joined 2026-11-27. Public brief: funniest/craziest GTA 6 Twitch moments, drive viewers to twitch.tv/darealboeshi. Reference-file rules not yet seen - campaign mode (facecam+original audio) as safe default.",
+      "note": "Owner 2026-12-09: Boeshi campaign no longer exists -> disabled. Joined 2026-11-27. Public brief: funniest/craziest GTA 6 Twitch moments, drive viewers to twitch.tv/darealboeshi. Reference-file rules not yet seen - campaign mode (facecam+original audio) as safe default.",
       "facecam": [
         0.005,
         0.14,
