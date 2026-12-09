@@ -92,6 +92,20 @@
       "required_hashtags": [],
       "credit": "Clip: Pilat - live on twitch.tv/pilat",
       "note": "Found 2026-12-09: mostly IRL streams; never use gambling segments. DISABLED until the owner has joined and rules are known."
+    },
+    {
+      "name": "ishowspeed_expedia",
+      "platform": "youtube",
+      "login": "",
+      "mode": "campaign",
+      "enabled": false,
+      "since": "2026-12-09",
+      "campaign": "Reach $8,000 Expedia x IShowSpeed Campaign (Content Rewards) - $1.00/1K on YouTube, min payout $10, max $500",
+      "submit_url": "https://contentrewards.com/c/campaigns/afeca1a0-f44c-46ad-8194-09d62b56589e",
+      "required_hashtags": [],
+      "credit": "",
+      "allowed_footage": "ONLY IShowSpeed's stream of 2026-11-06, from 2:46:29 until the end. Anything else is rejected.",
+      "note": "Owner joined 2026-12-09. DISABLED until the owner sends the 3 reference files (footage link + rules: hashtags, ad disclosure, credit, facecam). Pipeline needs a fixed-video source for this."
     }
   ],
   "music_campaigns": [
