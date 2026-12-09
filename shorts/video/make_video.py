@@ -303,7 +303,7 @@ AVATAR = P.ROOT / "assets/brand/avatar_cutout.png"   # channel avatar (ApeZone a
 ARROW = '<svg class="arrow" viewBox="0 0 300 120"><path d="M10 50 H200 V15 L290 60 L200 105 V70 H10 Z" fill="#E0161B" stroke="#fff" stroke-width="8"/></svg>'
 
 
-GEMINI_MODEL = os.environ.get("GEMINI_IMAGE_MODEL", "gemini-2.5-flash-image")
+GEMINI_MODEL = os.environ.get("GEMINI_IMAGE_MODEL", "gemini-3.1-flash-image")
 
 
 def gemini_scene(bg, expression, topic, out):
