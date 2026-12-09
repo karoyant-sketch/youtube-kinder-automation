@@ -382,7 +382,7 @@ def thumb_test():
     """Only build + send the thumbnail of the current video_job.json (no TTS, no render, no Postey)."""
     job = json.loads(JOB_F.read_text())
     work = P.ROOT / "work/thumbtest"
-    shutil.rmtree(work, ignore_errors=True); (work / "proj").mkdir(parents=True)
+    shutil.rmtree(work, ignore_errors=True); (work / "proj/assets").mkdir(parents=True)
     img = fetch_images(job.get("images", {}), work / "proj/assets")
     img = {k: v for k, v in img.items()}
     clips = fetch_clips(job.get("clips", {}), work / "clips")
