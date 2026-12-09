@@ -303,6 +303,46 @@ AVATAR = P.ROOT / "assets/brand/avatar_cutout.png"   # channel avatar (ApeZone a
 ARROW = '<svg class="arrow" viewBox="0 0 300 120"><path d="M10 50 H200 V15 L290 60 L200 105 V70 H10 Z" fill="#E0161B" stroke="#fff" stroke-width="8"/></svg>'
 
 
+GEMINI_MODEL = os.environ.get("GEMINI_IMAGE_MODEL", "gemini-2.5-flash-image")
+
+
+def gemini_scene(bg, expression, topic, out):
+    """Gemini image model: put the ApeZone avatar into the game frame with a fitting expression (no text).
+    Needs secret GEMINI_API_KEY. Returns True on success; the HTML overlay adds the text afterwards."""
+    key = os.environ.get("GEMINI_API_KEY")
+    if not key or not AVATAR.exists():
+        return False
+    prompt = (
+        "Create a 16:9 YouTube gaming thumbnail background. Image 1 is our channel mascot: keep him exactly the same "
+        "character (same ape face, fur, black-orange headset with mic, blue-white-orange jacket). Image 2 is a frame "
+        f"from the game. Place the mascot large on the RIGHT third, chest-up, facing the viewer with this expression: "
+        f"{expression}. Behind/left of him use the game scene from image 2 ({topic}), brighter, more saturated, higher "
+        "contrast, slight depth-of-field. Leave the LEFT half calm enough for big text that will be added later. "
+        "Do NOT add any text, letters, numbers, logos or watermarks.")
+    parts = [{"text": prompt},
+             {"inline_data": {"mime_type": "image/png", "data": base64.b64encode(AVATAR.read_bytes()).decode()}},
+             {"inline_data": {"mime_type": "image/jpeg", "data": base64.b64encode(bg.read_bytes()).decode()}}]
+    try:
+        r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent",
+                          headers={"x-goog-api-key": key, "Content-Type": "application/json"},
+                          json={"contents": [{"parts": parts}],
+                                "generationConfig": {"responseModalities": ["IMAGE"], "imageConfig": {"aspectRatio": "16:9"}}},
+                          timeout=180)
+        print("gemini", r.status_code, r.text[:300] if not r.ok else "")
+        r.raise_for_status()
+        for part in r.json()["candidates"][0]["content"]["parts"]:
+            data = (part.get("inlineData") or part.get("inline_data") or {}).get("data")
+            if data:
+                raw = out.with_suffix(".raw")
+                raw.write_bytes(base64.b64decode(data))
+                sh(["ffmpeg", "-loglevel", "error", "-y", "-i", raw, "-vf",
+                    "scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720", "-q:v", "2", out])
+                return True
+    except Exception as e:  # noqa: BLE001
+        print("Gemini thumbnail failed, using template avatar:", e)
+    return False
+
+
 def thumbnail(job, img, clips, work):
     spec = job.get("thumbnail") or {}
     if not spec.get("text"):
@@ -315,6 +355,10 @@ def thumbnail(job, img, clips, work):
         shutil.copy(work / "proj" / img[spec["image"]], bg)
     else:
         return None
+    ai = spec.get("avatar", True) and gemini_scene(bg, spec.get("expression", "shocked and excited, mouth open"),
+                                                    job.get("youtube_title", ""), work / "thumb_ai.jpg")
+    if ai:
+        bg = work / "thumb_ai.jpg"
     text = re.sub(r"\*(.+?)\*", r"<span>\1</span>", spec["text"].replace("&", "&amp;").replace("<", "&lt;"))
     n = len(re.sub(r"<[^>]+>", "", text))
     html = THUMB_HTML % {
@@ -323,7 +367,7 @@ def thumbnail(job, img, clips, work):
         "badge": f'<div class="badge">{spec["badge"]}</div>' if spec.get("badge") else "",
         "arrow": ARROW if spec.get("arrow") else "", "arot": {"left": 180, "up": -60, "down": 60}.get(spec.get("arrow"), 0),
         "ring": '<div class="ring"></div>' if spec.get("ring") else "",
-        "ava": '<img class="ava" src="avatar.png">' if AVATAR.exists() and spec.get("avatar", True) else "",
+        "ava": '<img class="ava" src="avatar.png">' if AVATAR.exists() and spec.get("avatar", True) and not ai else "",
         "arot2": spec.get("avatar_tilt", -4)}
     if AVATAR.exists():
         shutil.copy(AVATAR, work / "avatar.png")
@@ -334,7 +378,22 @@ def thumbnail(job, img, clips, work):
     return out
 
 
+def thumb_test():
+    """Only build + send the thumbnail of the current video_job.json (no TTS, no render, no Postey)."""
+    job = json.loads(JOB_F.read_text())
+    work = P.ROOT / "work/thumbtest"
+    shutil.rmtree(work, ignore_errors=True); (work / "proj").mkdir(parents=True)
+    img = fetch_images(job.get("images", {}), work / "proj/assets")
+    img = {k: v for k, v in img.items()}
+    clips = fetch_clips(job.get("clips", {}), work / "clips")
+    out = thumbnail(job, img, clips, work)
+    ok = out and telegram_photo(str(out), "🧪 Thumbnail-Test (Gemini " + ("aktiv" if (work / "thumb_ai.jpg").exists() else "NICHT aktiv – Vorlage benutzt") + ")")
+    print("thumbnail", out, ok)
+
+
 def main():
+    if "--thumb-test" in sys.argv:
+        return thumb_test()
     job = json.loads(JOB_F.read_text())
     if job.get("done"):
         sys.exit("video job already done")
