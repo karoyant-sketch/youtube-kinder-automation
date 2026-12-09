@@ -299,8 +299,60 @@ body{width:1280px;height:720px;overflow:hidden;background:#000;font-family:'T',s
 .brand{position:absolute;left:46px;bottom:30px;color:#fff;font-weight:900;font-size:28px;letter-spacing:4px;opacity:.9;-webkit-text-stroke:4px #000;paint-order:stroke fill}
 </style></head><body><div class="bg"></div><div class="vig"></div>
 %(ring)s%(arrow)s%(ava)s<div class="txt">%(text)s</div>%(badge)s<div class="brand">APEZONE</div></body></html>"""
+AVATAR_SRC = P.ROOT / "assets/brand/avatar_src.png"
 AVATAR = P.ROOT / "assets/brand/avatar_cutout.png"   # channel avatar (ApeZone ape), background removed
 ARROW = '<svg class="arrow" viewBox="0 0 300 120"><path d="M10 50 H200 V15 L290 60 L200 105 V70 H10 Z" fill="#E0161B" stroke="#fff" stroke-width="8"/></svg>'
+
+
+CF_MODEL = os.environ.get("CF_IMAGE_MODEL", "@cf/black-forest-labs/flux-2-klein-4b")
+# Owner's thumbnail prompt template (2026-12-09). [VIDEO TOPIC] = thumbnail.topic or the YouTube title.
+THUMB_PROMPT = (
+    "Create a highly clickable, viral YouTube gaming thumbnail for ApeZone about {topic}.\n\n"
+    "Feature a realistic 3D chimpanzee wearing a gaming headset and a blue, white and orange gaming jacket. "
+    "Give him a powerful, dramatic emotional reaction matching the video topic{expr}.\n\n"
+    "Use cinematic lighting, vibrant colors, extreme contrast, a clear focal point, dynamic composition and a "
+    "dramatic gaming-related background.\n\n"
+    "Professional gaming creator aesthetic, realistic 3D rendering, premium quality, mobile-friendly composition, "
+    "no childish design, no clutter, no text, 16:9 aspect ratio.")
+REF_NOTE = ("\n\nReference image 1 is the ApeZone chimpanzee mascot: keep exactly this character (face, fur, black-orange "
+            "headset with microphone, jacket). Reference image 2 is a scene from the game: base the background on it. "
+            "Put the chimpanzee on the right side and keep the left side free.")
+
+
+def cloudflare_scene(bg, expression, topic, out):
+    """Cloudflare Workers AI (free daily allocation), FLUX.2 klein with reference images. No text in the image."""
+    tok, acc = os.environ.get("CLOUDFLARE_API_TOKEN"), os.environ.get("CLOUDFLARE_ACCOUNT_ID")
+    if not tok or not acc:
+        print("Cloudflare: secrets CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID not set")
+        return False
+    prompt = THUMB_PROMPT.format(topic=topic, expr=f" ({expression})" if expression else "")
+    refs = out.parent / "cf_refs"; refs.mkdir(exist_ok=True)
+    files = []
+    if AVATAR_SRC.exists():
+        sh(["ffmpeg", "-loglevel", "error", "-y", "-i", AVATAR_SRC, "-vf", "scale=512:512", refs / "a.jpg"])
+        files.append(refs / "a.jpg")
+    sh(["ffmpeg", "-loglevel", "error", "-y", "-i", bg, "-vf", "scale=896:504", refs / "b.jpg"])
+    files.append(refs / "b.jpg")
+    form = [("prompt", (None, prompt + (REF_NOTE if len(files) == 2 else ""))), ("width", (None, "1280")), ("height", (None, "720"))]
+    form += [(f"input_image_{i}", (f.name, f.read_bytes(), "image/jpeg")) for i, f in enumerate(files)]
+    try:
+        r = requests.post(f"https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/{CF_MODEL}",
+                          headers={"Authorization": f"Bearer {tok}"}, files=form, timeout=240)
+        print("cloudflare", r.status_code, r.text[:400] if not r.ok else "")
+        r.raise_for_status()
+        if r.headers.get("Content-Type", "").startswith("image/"):
+            data = r.content
+        else:
+            res = r.json().get("result") or {}
+            data = base64.b64decode(res.get("image") or res.get("images", [""])[0])
+        raw = out.with_suffix(".raw")
+        raw.write_bytes(data)
+        sh(["ffmpeg", "-loglevel", "error", "-y", "-i", raw, "-vf",
+            "scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720", "-q:v", "2", out])
+        return True
+    except Exception as e:  # noqa: BLE001
+        print("Cloudflare thumbnail failed:", e)
+    return False
 
 
 GEMINI_MODEL = os.environ.get("GEMINI_IMAGE_MODEL", "gemini-3.1-flash-image")
@@ -355,13 +407,20 @@ def thumbnail(job, img, clips, work):
         shutil.copy(work / "proj" / img[spec["image"]], bg)
     else:
         return None
-    ai = spec.get("avatar", True) and gemini_scene(bg, spec.get("expression", "shocked and excited, mouth open"),
-                                                    job.get("youtube_title", ""), work / "thumb_ai.jpg",
-                                                    re.sub(r"[*]", "", spec["text"]).upper())
-    if ai:      # Gemini drew the complete thumbnail (avatar + text) -> use it as is
-        out = work / "thumbnail.png"
-        sh(["ffmpeg", "-loglevel", "error", "-y", "-i", work / "thumb_ai.jpg", out])
-        return out
+    topic = spec.get("topic") or job.get("youtube_title", "")
+    expr = spec.get("expression", "")
+    ai = False
+    if spec.get("avatar", True):
+        # 1) Cloudflare (free): AI draws mascot + scene without text, our overlay adds the text
+        if cloudflare_scene(bg, expr, topic, work / "thumb_cf.jpg"):
+            shutil.copy(work / "thumb_cf.jpg", work / "thumb_ai.jpg")
+            bg, ai = work / "thumb_ai.jpg", True
+        # 2) Gemini (needs billing): draws the complete thumbnail incl. text
+        elif gemini_scene(bg, expr or "shocked and excited, mouth open", topic, work / "thumb_ai.jpg",
+                          re.sub(r"[*]", "", spec["text"]).upper()):
+            out = work / "thumbnail.png"
+            sh(["ffmpeg", "-loglevel", "error", "-y", "-i", work / "thumb_ai.jpg", out])
+            return out
     text = re.sub(r"\*(.+?)\*", r"<span>\1</span>", spec["text"].replace("&", "&amp;").replace("<", "&lt;"))
     n = len(re.sub(r"<[^>]+>", "", text))
     html = THUMB_HTML % {
@@ -390,7 +449,12 @@ def thumb_test():
     img = {k: v for k, v in img.items()}
     clips = fetch_clips(job.get("clips", {}), work / "clips")
     out = thumbnail(job, img, clips, work)
-    ok = out and telegram_photo(str(out), "🧪 Thumbnail-Test (Gemini " + ("aktiv" if (work / "thumb_ai.jpg").exists() else "NICHT aktiv – Vorlage benutzt") + ")")
+    keep = P.ROOT / "output/thumbnails"; keep.mkdir(parents=True, exist_ok=True)
+    if out:
+        shutil.copy(out, keep / "thumb_test.png")
+    if (work / "thumb_ai.jpg").exists():
+        shutil.copy(work / "thumb_ai.jpg", keep / "thumb_test_ai_raw.jpg")
+    ok = out and telegram_photo(str(out), "🧪 Thumbnail-Test (KI " + ("aktiv" if (work / "thumb_ai.jpg").exists() else "NICHT aktiv – Vorlage benutzt") + ")")
     print("thumbnail", out, ok)
 
 
