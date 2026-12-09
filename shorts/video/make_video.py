@@ -306,19 +306,19 @@ ARROW = '<svg class="arrow" viewBox="0 0 300 120"><path d="M10 50 H200 V15 L290 
 GEMINI_MODEL = os.environ.get("GEMINI_IMAGE_MODEL", "gemini-3.1-flash-image")
 
 
-def gemini_scene(bg, expression, topic, out):
+def gemini_scene(bg, expression, topic, out, headline=""):
     """Gemini image model: put the ApeZone avatar into the game frame with a fitting expression (no text).
     Needs secret GEMINI_API_KEY. Returns True on success; the HTML overlay adds the text afterwards."""
     key = os.environ.get("GEMINI_API_KEY")
     if not key or not AVATAR.exists():
         return False
+    # Owner's fixed prompt template (2026-12-09); the two reference images are added so the mascot and game match.
     prompt = (
-        "Create a 16:9 YouTube gaming thumbnail background. Image 1 is our channel mascot: keep him exactly the same "
-        "character (same ape face, fur, black-orange headset with mic, blue-white-orange jacket). Image 2 is a frame "
-        f"from the game. Place the mascot large on the RIGHT third, chest-up, facing the viewer with this expression: "
-        f"{expression}. Behind/left of him use the game scene from image 2 ({topic}), brighter, more saturated, higher "
-        "contrast, slight depth-of-field. Leave the LEFT half calm enough for big text that will be added later. "
-        "Do NOT add any text, letters, numbers, logos or watermarks.")
+        f"Erstelle eine Thumbnail Klickbait-mäßig. Mein Video Titel ist: {topic}\n\n"
+        "Format 16:9 (1280x720). Bild 1 ist mein Kanal-Avatar: er muss im Thumbnail zu sehen sein, exakt dieselbe Figur "
+        f"(Affe mit schwarz-orangem Headset und blau-weiß-oranger Jacke), groß, mit diesem Gesichtsausdruck: {expression}. "
+        "Bild 2 ist eine Szene aus dem Spiel: nutze sie als Hintergrund, heller und kontrastreicher. "
+        f"Großer, kurzer englischer Text im Bild, korrekt geschrieben: \"{headline}\". Keine weiteren Texte, keine Wasserzeichen.")
     parts = [{"text": prompt},
              {"inline_data": {"mime_type": "image/png", "data": base64.b64encode(AVATAR.read_bytes()).decode()}},
              {"inline_data": {"mime_type": "image/jpeg", "data": base64.b64encode(bg.read_bytes()).decode()}}]
@@ -356,9 +356,12 @@ def thumbnail(job, img, clips, work):
     else:
         return None
     ai = spec.get("avatar", True) and gemini_scene(bg, spec.get("expression", "shocked and excited, mouth open"),
-                                                    job.get("youtube_title", ""), work / "thumb_ai.jpg")
-    if ai:
-        bg = work / "thumb_ai.jpg"
+                                                    job.get("youtube_title", ""), work / "thumb_ai.jpg",
+                                                    re.sub(r"[*]", "", spec["text"]).upper())
+    if ai:      # Gemini drew the complete thumbnail (avatar + text) -> use it as is
+        out = work / "thumbnail.png"
+        sh(["ffmpeg", "-loglevel", "error", "-y", "-i", work / "thumb_ai.jpg", out])
+        return out
     text = re.sub(r"\*(.+?)\*", r"<span>\1</span>", spec["text"].replace("&", "&amp;").replace("<", "&lt;"))
     n = len(re.sub(r"<[^>]+>", "", text))
     html = THUMB_HTML % {
