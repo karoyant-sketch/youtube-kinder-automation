@@ -102,10 +102,23 @@
       "since": "2026-12-09",
       "campaign": "Reach $8,000 Expedia x IShowSpeed Campaign (Content Rewards) - $1.00/1K on YouTube, min payout $10, max $500",
       "submit_url": "https://contentrewards.com/c/campaigns/afeca1a0-f44c-46ad-8194-09d62b56589e",
-      "required_hashtags": [],
+      "required_hashtags": [
+        "#IShowSpeed"
+      ],
       "credit": "",
-      "allowed_footage": "ONLY IShowSpeed's stream of 2026-11-06, from 2:46:29 until the end. Anything else is rejected.",
-      "note": "Owner joined 2026-12-09. DISABLED until the owner sends the 3 reference files (footage link + rules: hashtags, ad disclosure, credit, facecam). Pipeline needs a fixed-video source for this."
+      "allowed_footage": "ONLY the Expedia segment of IShowSpeed's stream of 2026-11-06, from 2:46:29 until the end (the fan Hudson gets a $10,000 Japan trip). Anything else is rejected.",
+      "note": "Owner joined 2026-12-09. DISABLED: footage is a YouTube VOD and YouTube blocks automated download from our environments (bot check). Needs the owner to provide the segment file (e.g. Google Drive link). Only ~7 minutes of allowed footage = one Short, not a daily source.",
+      "rules_url": "https://reachclipping.com/Expedia-IShowSpeed",
+      "footage": "https://www.youtube.com/live/Kyv61l2vF6M (stream 'ONE PIECE IS IN FORTNITE! + Speed Vs. Dele Alli'), only from 2:46:29 to the end",
+      "rules": [
+        "Video must mention Expedia; Expedia must be a major focus",
+        "Caption/overlay must name the destination accurately (Japan)",
+        "Caption must contain #IShowSpeed",
+        "No logos except Expedia (no ApeZone branding); Expedia logo optional: https://drive.google.com/drive/folders/1vpwA5_0wbOPfBIOHfeCFwp87Eq4eMQ7Z",
+        "Account must be in the streamer and/or travel niche; >=50% audience from US/CA/UK/AU/NZ",
+        "Min 10,000 views; $1/1K; max $500; submit link within 30 minutes",
+        "No AI-generated content, no reposts, nothing negative about Speed/Expedia - one strike = banned from ALL Reach campaigns"
+      ]
     },
     {
       "name": "tjr",
