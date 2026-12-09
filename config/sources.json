@@ -53,6 +53,45 @@
       "required_hashtags": [],
       "credit": "",
       "note": "Added 2026-12-03 on owner request. DISABLED until: rules/reference file seen (locked behind join), full playlist URL known, GTA 6 vs GTA V clarified, pipeline supports YouTube-playlist source + TikTok posting."
+    },
+    {
+      "name": "yourrage",
+      "platform": "twitch",
+      "login": "yourragegaming",
+      "mode": "campaign",
+      "enabled": false,
+      "since": "2026-12-09",
+      "campaign": "YourRAGE $7,500 Pool Campaign (Reach, Content Rewards) - pool split by views, paid when the pool ends; YouTube allowed",
+      "submit_url": "https://contentrewards.com/c/campaigns/2064cdb1-4357-4380-b99c-119c5b320d31",
+      "required_hashtags": [],
+      "credit": "Clip: YourRAGE - live on twitch.tv/yourragegaming",
+      "note": "Found 2026-12-09: streams GTA 6 story mode (71% done) + reacts. DISABLED until the owner has joined and the reference files/rules (hashtags, credit, facecam) are known."
+    },
+    {
+      "name": "silky",
+      "platform": "twitch",
+      "login": "silky",
+      "mode": "campaign",
+      "enabled": false,
+      "since": "2026-12-09",
+      "campaign": "Silky $7,500 Pool Campaign (Reach, Content Rewards) - pool split by views; YouTube allowed; rules https://reachclipping.com/Silky",
+      "submit_url": "https://contentrewards.com/c/campaigns/37f68297-664c-4820-a020-9bbb4a703bf9",
+      "required_hashtags": [],
+      "credit": "Clip: Silky - live on twitch.tv/silky",
+      "note": "Found 2026-12-09: recent streams are Fortnite + IRL, not GTA 6. DISABLED until the owner has joined and rules are known."
+    },
+    {
+      "name": "pilat",
+      "platform": "twitch",
+      "login": "pilat",
+      "mode": "campaign",
+      "enabled": false,
+      "since": "2026-12-09",
+      "campaign": "Pilat $2,500 Clipping Campaign (Reach, Content Rewards) - $1.00/1K on YouTube, min payout $10, max $300",
+      "submit_url": "https://contentrewards.com/c/campaigns/5f22a72a-9598-4d10-897e-e16ebc97ff0e",
+      "required_hashtags": [],
+      "credit": "Clip: Pilat - live on twitch.tv/pilat",
+      "note": "Found 2026-12-09: mostly IRL streams; never use gambling segments. DISABLED until the owner has joined and rules are known."
     }
   ],
   "music_campaigns": [
