@@ -321,7 +321,8 @@ REF_NOTE = ("\n\nReference image 1 is the ApeZone chimpanzee mascot: keep exactl
 
 def cloudflare_scene(bg, expression, topic, out):
     """Cloudflare Workers AI (free daily allocation), FLUX.2 klein with reference images. No text in the image."""
-    tok, acc = os.environ.get("CLOUDFLARE_API_TOKEN"), os.environ.get("CLOUDFLARE_ACCOUNT_ID")
+    tok = (os.environ.get("CLOUDFLARE_API_TOKEN") or "").strip().removeprefix("Bearer ").strip()
+    acc = (os.environ.get("CLOUDFLARE_ACCOUNT_ID") or "").strip()
     if not tok or not acc:
         print("Cloudflare: secrets CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID not set")
         return False
