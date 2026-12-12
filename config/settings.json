@@ -1,0 +1,65 @@
+{
+  "channel": {
+    "name": "The Money Lab",
+    "language": "en",
+    "market": "US / global English",
+    "audience": "beginners aged 18-35 who want to understand money, investing and honest ways to earn",
+    "promise": "Money, tested in the lab: clear, sourced explanations without hype.",
+    "publish_timezone": "America/New_York",
+    "publish_time_main": "15:00",
+    "publish_time_short": "12:00"
+  },
+  "video": {
+    "target_minutes_min": 6,
+    "target_minutes_max": 8,
+    "short_seconds_max": 58,
+    "fps": 30,
+    "make_short": true
+  },
+  "voice": {
+    "engine": "kokoro",
+    "voice": "am_michael",
+    "speed": 1.0,
+    "lang": "en-us"
+  },
+  "llm": {
+    "providers": [
+      {
+        "name": "groq",
+        "base_url": "https://api.groq.com/openai/v1",
+        "model": "openai/gpt-oss-120b",
+        "key_env": "GROQ_API_KEY"
+      },
+      {
+        "name": "gemini",
+        "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
+        "model": "gemini-flash-latest",
+        "key_env": "GEMINI_API_KEY"
+      }
+    ],
+    "max_calls_per_run": 14
+  },
+  "thumbnail": {
+    "provider": "cloudflare",
+    "model": "@cf/black-forest-labs/flux-1-schnell",
+    "steps": 4,
+    "variants": 3
+  },
+  "publish": {
+    "scheduled_mode": "render_test",
+    "mode": "zernio",
+    "category_id": "27",
+    "contains_synthetic_media": false,
+    "made_for_kids": false,
+    "min_lead_minutes": 20
+  },
+  "playlists": {
+    "money-basics": "Money Basics",
+    "investing-101": "Investing 101",
+    "earning-honestly": "Earning Money Honestly",
+    "business-models": "How Businesses Make Money",
+    "economy-explained": "The Economy, Explained"
+  },
+  "retention_days": 14,
+  "keep_run_logs": 30
+}

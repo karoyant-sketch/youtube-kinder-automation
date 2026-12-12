@@ -1,0 +1,9 @@
+work/
+models/
+brand/fonts/
+video/node_modules/
+video/public/run/
+video/public/brand/
+video/out/
+__pycache__/
+*.pyc

@@ -1,0 +1,428 @@
+{
+  "topic": {
+    "topic": "Why starting to invest at 25 can beat starting at 35",
+    "angle": "Two hypothetical savers: one invests for 10 years and stops, the other invests for 30 years",
+    "why_now": "Evergreen beginner question; strong visual comparison",
+    "playlist": "investing-101"
+  },
+  "source_urls": [
+    "https://www.investor.gov/financial-tools-calculators/calculators/compound-interest-calculator",
+    "https://www.investor.gov/introduction-investing/investing-basics/glossary/rule-72",
+    "https://www.investor.gov/introduction-investing/investing-basics/save-invest/what-risk"
+  ],
+  "script": {
+    "titles": [
+      "She Invested for 10 Years and Stopped. She Still Won.",
+      "Why $24,000 Can Beat $72,000 (Compound Interest, Tested)",
+      "The 10-Year Head Start Nobody Explains Properly"
+    ],
+    "recommended_title_index": 0,
+    "title_reason": "A concrete, slightly paradoxical result that the video fully explains; pairs with a thumbnail showing two diverging lines.",
+    "scenes": [
+      {
+        "id": "s1",
+        "type": "hook",
+        "avatar_pose": "curious",
+        "narration": "Two people invest the same two hundred dollars a month. One puts in twenty-four thousand dollars in total. The other puts in seventy-two thousand. In this hypothetical, the one who invested less ends up with more. Let's run the experiment and see exactly why.",
+        "on_screen": {
+          "headline": "$24K beats $72K?",
+          "sub": "A hypothetical experiment"
+        }
+      },
+      {
+        "id": "s2",
+        "type": "title",
+        "narration": "This is The Money Lab, where we test money ideas with real math instead of hype. Today's experiment is about time, and a force called compound interest.",
+        "on_screen": {
+          "kicker": "Experiment 01",
+          "title": "The head start effect"
+        }
+      },
+      {
+        "id": "s3",
+        "type": "definition",
+        "avatar_pose": "neutral",
+        "narration": "First, the term. Compound interest means you earn returns not only on the money you put in, but also on the returns you already earned. Your gains start earning their own gains. That's the whole trick, and it gets stronger the longer it runs.",
+        "on_screen": {
+          "term": "Compound interest",
+          "meaning": "Earning returns on your money and on past returns"
+        }
+      },
+      {
+        "id": "s4",
+        "type": "comparison",
+        "narration": "Meet our two test subjects. Alex starts at twenty-five, invests two hundred dollars a month for ten years, and then stops completely at thirty-five. Jordan waits until thirty-five, then invests the same two hundred dollars a month for thirty years, all the way to sixty-five.",
+        "on_screen": {
+          "left": {
+            "title": "Alex",
+            "points": [
+              "Invests age 25 to 35",
+              "$200 a month, then stops",
+              "Puts in $24,000"
+            ]
+          },
+          "right": {
+            "title": "Jordan",
+            "points": [
+              "Invests age 35 to 65",
+              "$200 a month for 30 years",
+              "Puts in $72,000"
+            ]
+          }
+        }
+      },
+      {
+        "id": "s5",
+        "type": "stat",
+        "narration": "To keep the test fair, we give both of them the same hypothetical return: seven percent a year, compounded monthly. That number is an assumption for the experiment, not a forecast. Real markets move up and down, and some years are negative.",
+        "on_screen": {
+          "value": "7%",
+          "label": "Assumed yearly return in this experiment",
+          "source_label": "Hypothetical"
+        }
+      },
+      {
+        "id": "s6",
+        "type": "compound",
+        "narration": "Here's what happens. By thirty-five, Alex has about thirty-four thousand six hundred dollars. Then Alex stops adding money. Jordan is just getting started. Watch the two lines.",
+        "on_screen": {
+          "label": "Hypothetical growth, 7% a year",
+          "annual_rate": 0.07,
+          "years": 40,
+          "start_age": 25,
+          "series": [
+            {
+              "label": "Alex",
+              "monthly": 200,
+              "start": 0,
+              "stop": 10
+            },
+            {
+              "label": "Jordan",
+              "monthly": 200,
+              "start": 10,
+              "stop": 40
+            }
+          ]
+        }
+      },
+      {
+        "id": "s7",
+        "type": "bars",
+        "narration": "At sixty-five, Alex ends up with roughly two hundred eighty-one thousand dollars. Jordan ends up with roughly two hundred forty-four thousand. Alex put in a third of the money and still finished ahead, purely because Alex's money had ten extra years to compound.",
+        "on_screen": {
+          "heading": "Balance at 65 (hypothetical)",
+          "unit": "$",
+          "source_label": "Hypothetical, 7% a year",
+          "items": [
+            {
+              "label": "Alex",
+              "value": 280968
+            },
+            {
+              "label": "Jordan",
+              "value": 243994
+            }
+          ]
+        }
+      },
+      {
+        "id": "s8",
+        "type": "steps",
+        "narration": "So why does this work? Think of it in three stages. In the early years, almost all of your balance is money you deposited. Over time, the growth starts adding more each year than your deposits do. And in the final decades, the growth on the growth takes over, which is why the curve bends upward at the end.",
+        "on_screen": {
+          "heading": "Why the curve bends",
+          "steps": [
+            "Early: mostly your deposits",
+            "Middle: growth catches up",
+            "Late: growth on growth dominates"
+          ]
+        }
+      },
+      {
+        "id": "s9",
+        "type": "definition",
+        "avatar_pose": "confident",
+        "narration": "There's a quick way to feel this in your head, called the Rule of seventy-two. Divide seventy-two by your yearly return, and you get a rough idea of how many years it takes money to double. At seven percent, that's a little over ten years.",
+        "on_screen": {
+          "term": "Rule of 72",
+          "meaning": "72 divided by the yearly return is roughly the years to double"
+        }
+      },
+      {
+        "id": "s10",
+        "type": "bullets",
+        "narration": "Which means Alex's ten-year head start is worth about one extra doubling. One doubling sounds small, but it's applied to the entire pile. That's the head start effect in one sentence.",
+        "on_screen": {
+          "heading": "The head start effect",
+          "items": [
+            "About 10 extra years",
+            "Roughly one extra doubling",
+            "Applied to the whole balance"
+          ]
+        }
+      },
+      {
+        "id": "s10a",
+        "type": "compound",
+        "narration": "But a good experiment tries to break its own result, so let's change one variable. Drop the assumed return from seven percent to five percent and run it again. Now Jordan finishes ahead, with about one hundred sixty-six thousand dollars, while Alex ends with about one hundred thirty-nine thousand. Same people, same deposits, different assumption, different winner.",
+        "on_screen": {
+          "label": "Same test at 5% a year (hypothetical)",
+          "annual_rate": 0.05,
+          "years": 40,
+          "start_age": 25,
+          "series": [
+            {
+              "label": "Alex",
+              "monthly": 200,
+              "start": 0,
+              "stop": 10
+            },
+            {
+              "label": "Jordan",
+              "monthly": 200,
+              "start": 10,
+              "stop": 40
+            }
+          ]
+        }
+      },
+      {
+        "id": "s10b",
+        "type": "bullets",
+        "avatar_pose": "curious",
+        "narration": "That's the real lesson hiding inside the headline. A head start is powerful, but how powerful depends on returns you can't control or predict. What you can control is when you start, how much you add, and how long you stay invested.",
+        "on_screen": {
+          "heading": "What you actually control",
+          "items": [
+            "When you start",
+            "How much you add",
+            "How long you stay in"
+          ]
+        }
+      },
+      {
+        "id": "s10c",
+        "type": "bars",
+        "narration": "Here's the version that wins in both tests: do what Alex did and what Jordan did. Investing two hundred dollars a month from twenty-five all the way to sixty-five grows to about five hundred twenty-five thousand dollars at seven percent, from ninety-six thousand dollars of deposits. For comparison, if Jordan wanted to catch up by starting at thirty-five, even doubling to four hundred dollars a month lands at about four hundred eighty-eight thousand.",
+        "on_screen": {
+          "heading": "At 65, 7% a year (hypothetical)",
+          "unit": "$",
+          "source_label": "Hypothetical, 7% a year",
+          "items": [
+            {
+              "label": "$200/mo, age 25-65",
+              "value": 524963
+            },
+            {
+              "label": "$400/mo, age 35-65",
+              "value": 487988
+            }
+          ]
+        }
+      },
+      {
+        "id": "s11",
+        "type": "bullets",
+        "avatar_pose": "concerned",
+        "narration": "Now the honest fine print. Real returns are not a smooth seven percent. Investments can lose value, and that includes money you put in. This experiment also ignores fees, taxes and inflation, which all reduce what you actually keep. And past market performance doesn't guarantee anything about the future.",
+        "on_screen": {
+          "heading": "The fine print",
+          "items": [
+            "Returns vary, losses happen",
+            "Fees and taxes reduce growth",
+            "Inflation lowers buying power",
+            "No result is guaranteed"
+          ]
+        }
+      },
+      {
+        "id": "s12",
+        "type": "comparison",
+        "narration": "And this isn't a reason to panic if you're older than twenty-five. Jordan still built a meaningful balance. The lesson isn't that you're late. It's that time is one of the few inputs you can't buy back, so the next best time to start is usually now, even with a small amount.",
+        "on_screen": {
+          "left": {
+            "title": "Wrong lesson",
+            "points": [
+              "I'm too late now",
+              "Why bother"
+            ]
+          },
+          "right": {
+            "title": "Right lesson",
+            "points": [
+              "Time is an input",
+              "Start small, start soon"
+            ]
+          }
+        }
+      },
+      {
+        "id": "s13",
+        "type": "steps",
+        "narration": "If you want to test your own numbers, the free compound interest calculator on investor dot gov, run by the U.S. Securities and Exchange Commission, lets you change the amount, the years and the rate. Try a few different rates, including lower ones, so you see a range instead of one perfect line.",
+        "on_screen": {
+          "heading": "Run your own experiment",
+          "steps": [
+            "Open investor.gov's calculator",
+            "Enter amount and years",
+            "Try several rates, including low ones"
+          ]
+        }
+      },
+      {
+        "id": "s14",
+        "type": "cta",
+        "avatar_pose": "confident",
+        "narration": "Quick recap: compound growth rewards time more than size, the numbers here are hypothetical, and real investing carries risk. If you want more experiments like this, subscribe to The Money Lab. Next up, we'll test what fees really cost you over thirty years.",
+        "on_screen": {
+          "line": "Subscribe for the next experiment"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "text": "Compound interest is earning interest on both the original amount and on interest already earned.",
+        "type": "fact",
+        "source_url": "https://www.investor.gov/financial-tools-calculators/calculators/compound-interest-calculator"
+      },
+      {
+        "text": "The Rule of 72 estimates years to double by dividing 72 by the annual rate of return.",
+        "type": "fact",
+        "source_url": "https://www.investor.gov/introduction-investing/investing-basics/glossary/rule-72"
+      },
+      {
+        "text": "Investments can lose value; all investments carry some risk.",
+        "type": "fact",
+        "source_url": "https://www.investor.gov/introduction-investing/investing-basics/save-invest/what-risk"
+      },
+      {
+        "text": "Alex: $200/month for 10 years at 7%/yr compounded monthly is about $34,617, growing to about $280,968 after 30 more years.",
+        "type": "hypothetical",
+        "source_url": ""
+      },
+      {
+        "text": "Jordan: $200/month for 30 years at 7%/yr compounded monthly is about $243,994.",
+        "type": "hypothetical",
+        "source_url": ""
+      },
+      {
+        "text": "At 5%/yr: Alex about $138,752, Jordan about $166,452.",
+        "type": "hypothetical",
+        "source_url": ""
+      },
+      {
+        "text": "$200/month from 25 to 65 at 7%: about $524,963; $400/month from 35 to 65: about $487,988.",
+        "type": "hypothetical",
+        "source_url": ""
+      }
+    ],
+    "description": "Two hypothetical savers invest the same $200 a month. Alex invests for 10 years and stops at 35; Jordan starts at 35 and invests for 30 years. With the same assumed 7% yearly return, Alex finishes ahead after putting in a third of the money. We run the numbers step by step, explain why the curve bends, and use the Rule of 72 to make compounding intuitive.\n\nWe also cover what this experiment leaves out: market ups and downs, fees, taxes and inflation. The goal isn't to make anyone feel late. It's to show why time is one of the most powerful inputs in investing.",
+    "tags": [
+      "compound interest",
+      "compound interest explained",
+      "investing for beginners",
+      "rule of 72",
+      "start investing early",
+      "personal finance",
+      "how investing works",
+      "money basics",
+      "the money lab"
+    ],
+    "hashtags": [
+      "#investing",
+      "#compoundinterest",
+      "#personalfinance"
+    ],
+    "thumbnail_concepts": [
+      {
+        "emotion": "surprise",
+        "metaphor": "two glowing growth lines diverging, the shorter early line rising above the later one",
+        "elements": [
+          "simple line chart"
+        ],
+        "text": "$24K BEATS $72K?"
+      },
+      {
+        "emotion": "curiosity",
+        "metaphor": "a small seed sprouting coins next to a large but young sapling, lab glassware",
+        "elements": [
+          "coins"
+        ],
+        "text": "THE HEAD START"
+      },
+      {
+        "emotion": "discovery",
+        "metaphor": "an hourglass with gold coins instead of sand on a lab bench",
+        "elements": [
+          "hourglass"
+        ],
+        "text": "TIME > MONEY"
+      }
+    ],
+    "short": {
+      "scenes": [
+        {
+          "id": "h1",
+          "type": "hook",
+          "avatar_pose": "surprised",
+          "narration": "Investing twenty-four thousand dollars can beat investing seventy-two thousand. Here's the hypothetical math.",
+          "on_screen": {
+            "headline": "$24K beats $72K?",
+            "sub": "Hypothetical, 7% a year"
+          }
+        },
+        {
+          "id": "h2",
+          "type": "comparison",
+          "narration": "Alex invests two hundred dollars a month from twenty-five to thirty-five, then stops. Jordan invests the same amount from thirty-five to sixty-five.",
+          "on_screen": {
+            "left": {
+              "title": "Alex",
+              "points": [
+                "Age 25 to 35",
+                "$24,000 in"
+              ]
+            },
+            "right": {
+              "title": "Jordan",
+              "points": [
+                "Age 35 to 65",
+                "$72,000 in"
+              ]
+            }
+          }
+        },
+        {
+          "id": "h3",
+          "type": "bars",
+          "narration": "Assume seven percent a year. At sixty-five, Alex has about two hundred eighty-one thousand. Jordan has about two hundred forty-four thousand. Ten extra years of compounding did the work.",
+          "on_screen": {
+            "heading": "At 65 (hypothetical)",
+            "unit": "$",
+            "source_label": "Hypothetical, 7% a year",
+            "items": [
+              {
+                "label": "Alex",
+                "value": 280968
+              },
+              {
+                "label": "Jordan",
+                "value": 243994
+              }
+            ]
+          }
+        },
+        {
+          "id": "h4",
+          "type": "cta",
+          "avatar_pose": "confident",
+          "narration": "Real returns vary and losses happen, so this is an illustration, not a promise. Full breakdown on the channel.",
+          "on_screen": {
+            "line": "Full experiment on the channel"
+          }
+        }
+      ]
+    }
+  }
+}
