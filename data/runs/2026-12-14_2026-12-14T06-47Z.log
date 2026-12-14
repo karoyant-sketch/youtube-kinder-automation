@@ -1,0 +1,38 @@
+2026-12-14 06:47:08,542 INFO moneylab: The Money Lab pipeline — mode=render_test date=2026-12-14
+2026-12-14 06:47:08,547 INFO moneylab: Step topic: start
+2026-12-14 06:47:09,801 WARNING moneylab: RSS failed https://news.google.com/rss/search?q=stock+market+today+when%3A3d&hl=en-US&gl=US&ceid=US:en: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=stock+market+today+when%3A3d&hl=en-US&gl=US&ceid=US:en
+2026-12-14 06:47:12,593 WARNING moneylab: Reddit personalfinance unavailable: 403 Client Error: Blocked for url: https://www.reddit.com/r/personalfinance/top.json?t=week&limit=15
+2026-12-14 06:47:12,625 WARNING moneylab: Reddit povertyfinance unavailable: 403 Client Error: Blocked for url: https://www.reddit.com/r/povertyfinance/top.json?t=week&limit=15
+2026-12-14 06:47:12,662 WARNING moneylab: Reddit investing unavailable: 403 Client Error: Blocked for url: https://www.reddit.com/r/investing/top.json?t=week&limit=15
+2026-12-14 06:47:12,709 WARNING moneylab: Reddit sidehustle unavailable: 403 Client Error: Blocked for url: https://www.reddit.com/r/sidehustle/top.json?t=week&limit=15
+2026-12-14 06:47:12,710 INFO moneylab: Signals: news=54 trends=10 reddit=0 youtube=0
+2026-12-14 06:47:52,857 INFO moneylab: LLM call 1 via gemini/gemini-flash-latest ok (6519 chars)
+2026-12-14 06:47:52,857 INFO moneylab: Topic chosen: Building a Complete ETF Portfolio on $300 a Month — A practical, beginner-focused guide on how to allocate a modest $300 monthly budget across low-cost index funds, comparing a simple 1-fund vs. 3-fund strategy without speculative bets.
+2026-12-14 06:47:52,874 ERROR moneylab: FAILED: Circular reference detected
+Traceback (most recent call last):
+  File "/home/runner/work/youtube-kinder-automation/youtube-kinder-automation/pipeline/run.py", line 61, in main
+    topic = step(cp, "topic", lambda: research.choose_topic(research.gather_signals()))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/youtube-kinder-automation/youtube-kinder-automation/pipeline/run.py", line 30, in step
+    save_checkpoint(cp)
+  File "/home/runner/work/youtube-kinder-automation/youtube-kinder-automation/pipeline/common.py", line 126, in save_checkpoint
+    checkpoint_path().write_text(json.dumps(cp, indent=2, ensure_ascii=False))
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/__init__.py", line 238, in dumps
+    **kw).encode(obj)
+          ^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/encoder.py", line 202, in encode
+    chunks = list(chunks)
+             ^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/encoder.py", line 432, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/encoder.py", line 326, in _iterencode_list
+    yield from chunks
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/encoder.py", line 341, in _iterencode_dict
+    raise ValueError("Circular reference detected")
+ValueError: Circular reference detected
+
