@@ -1,7 +1,7 @@
 {
   "date": "2026-12-15",
   "state": "failed",
-  "updated_utc": "2026-12-15T06:46:34+00:00",
-  "github_run": "https://github.com/karoyant-sketch/youtube-kinder-automation/actions/runs/49481779774",
-  "error": "Circular reference detected"
+  "updated_utc": "2026-12-15T10:54:50+00:00",
+  "github_run": "https://github.com/karoyant-sketch/youtube-kinder-automation/actions/runs/49522852015",
+  "error": "No LLM provider succeeded: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=180)"
 }
