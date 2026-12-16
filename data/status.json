@@ -1,7 +1,7 @@
 {
   "date": "2026-12-16",
   "state": "failed",
-  "updated_utc": "2026-12-16T07:49:42+00:00",
-  "github_run": "https://github.com/karoyant-sketch/youtube-kinder-automation/actions/runs/49746987284",
-  "error": "No LLM provider succeeded: gemini HTTP 503: [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n]"
+  "updated_utc": "2026-12-16T19:30:27+00:00",
+  "github_run": "https://github.com/karoyant-sketch/youtube-kinder-automation/actions/runs/49884870004",
+  "error": "Circular reference detected"
 }
