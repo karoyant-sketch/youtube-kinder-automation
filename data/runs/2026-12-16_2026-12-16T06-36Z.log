@@ -1,0 +1,47 @@
+2026-12-16 06:36:13,912 INFO moneylab: The Money Lab pipeline — mode=render_test date=2026-12-16
+2026-12-16 06:36:13,913 INFO moneylab: Step topic: start
+2026-12-16 06:36:14,456 WARNING moneylab: RSS failed https://news.google.com/rss/search?q=personal+finance+when%3A3d&hl=en-US&gl=US&ceid=US:en: 429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://news.google.com/rss/search%3Fq%3Dpersonal%2Bfinance%2Bwhen%253A3d%26hl%3Den-US%26gl%3DUS%26ceid%3DUS:en&hl=en-US&q=EgQDKp0VGN3iiNkGIjDgWqrzKB36Zcb9sF6BjWhhAcz7aGbMYIFOG7O2nA8tPJkWHVwbuud9QOCRr1EcVu8yAnJSWgFDYInAy_yZwtmmrwE
+2026-12-16 06:36:14,807 WARNING moneylab: RSS failed https://news.google.com/rss/search?q=investing+for+beginners+when%3A3d&hl=en-US&gl=US&ceid=US:en: 429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://news.google.com/rss/search%3Fq%3Dinvesting%2Bfor%2Bbeginners%2Bwhen%253A3d%26hl%3Den-US%26gl%3DUS%26ceid%3DUS:en&hl=en-US&q=EgQDKp0VGN7iiNkGIjAc8cdt9kLFobybcvNKGqW7VwJUnzthR2aorsBxe_xBJ0BuO5Q3cZg6dvYLsS1LUF0yAnJSWgFDYOyO95nNwpD4ywE
+2026-12-16 06:36:15,309 WARNING moneylab: RSS failed https://news.google.com/rss/search?q=stock+market+today+when%3A3d&hl=en-US&gl=US&ceid=US:en: 429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://news.google.com/rss/search%3Fq%3Dstock%2Bmarket%2Btoday%2Bwhen%253A3d%26hl%3Den-US%26gl%3DUS%26ceid%3DUS:en&hl=en-US&q=EgQDKp0VGN7iiNkGIjA1HJe8lChqWxtaR2_n1cEwNyZZk-u1KrifT_IWfiAc4tfGcNWbfsYkdxPCYJhG6m0yAnJSWgFDYPTJ7p3CvsjCOQ
+2026-12-16 06:36:15,755 WARNING moneylab: RSS failed https://news.google.com/rss/search?q=interest+rates+Fed+when%3A3d&hl=en-US&gl=US&ceid=US:en: 429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://news.google.com/rss/search%3Fq%3Dinterest%2Brates%2BFed%2Bwhen%253A3d%26hl%3Den-US%26gl%3DUS%26ceid%3DUS:en&hl=en-US&q=EgQDKp0VGN_iiNkGIjDCIyx6KIluTST0OecsNuB7uC9UDBPLhG6FLihOjPqX9SaFm71DlzBSi7WquG4wKgcyAnJSWgFDYOrV8r77vpm9Iw
+2026-12-16 06:36:16,264 WARNING moneylab: RSS failed https://news.google.com/rss/search?q=inflation+consumers+when%3A3d&hl=en-US&gl=US&ceid=US:en: 429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://news.google.com/rss/search%3Fq%3Dinflation%2Bconsumers%2Bwhen%253A3d%26hl%3Den-US%26gl%3DUS%26ceid%3DUS:en&hl=en-US&q=EgQDKp0VGN_iiNkGIjC_keZBw9tWNujdGAq8RS3yAlHX4eHQfaRgeA55P1dU8lYElnLyrLgFehH1B9Ntl_cyAnJSWgFDYNaE1K7klebEHQ
+2026-12-16 06:36:16,633 WARNING moneylab: RSS failed https://news.google.com/rss/search?q=side+hustle+when%3A3d&hl=en-US&gl=US&ceid=US:en: 429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://news.google.com/rss/search%3Fq%3Dside%2Bhustle%2Bwhen%253A3d%26hl%3Den-US%26gl%3DUS%26ceid%3DUS:en&hl=en-US&q=EgQDKp0VGODiiNkGIjBfQ0d0Q0JZWfDYEJ_Lx6ImV3_gJen-b-ReBzGnIXlBjcqzK45mOi-REq8Ml3jyAN0yAnJSWgFDYNjl9uXRsPKZSg
+2026-12-16 06:36:16,973 WARNING moneylab: RSS failed https://news.google.com/rss/search?q=credit+card+debt+when%3A3d&hl=en-US&gl=US&ceid=US:en: 429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://news.google.com/rss/search%3Fq%3Dcredit%2Bcard%2Bdebt%2Bwhen%253A3d%26hl%3Den-US%26gl%3DUS%26ceid%3DUS:en&hl=en-US&q=EgQDKp0VGODiiNkGIjCj-6EHIhodpOWAFihVK8J1yvst0SeaXZZi-i5XYJULG_AZzaP-OeUQQSKiKH6EX10yAnJSWgFDYKyK2eqy5ZqUMA
+2026-12-16 06:36:18,461 WARNING moneylab: RSS failed https://news.google.com/rss/search?q=student+loans+when%3A3d&hl=en-US&gl=US&ceid=US:en: 429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://news.google.com/rss/search%3Fq%3Dstudent%2Bloans%2Bwhen%253A3d%26hl%3Den-US%26gl%3DUS%26ceid%3DUS:en&hl=en-US&q=EgQDKp0VGOLiiNkGIjD08YLlyTD4Yzz-QSHX-0v1sA1SuDb_QVdDMKJlM5RzYFyO--0L5O5aBJd9DLaomeYyAnJSWgFDYOnC6fn5-L7BlQE
+2026-12-16 06:36:18,913 WARNING moneylab: RSS failed https://news.google.com/rss/search?q=401k+IRA+when%3A3d&hl=en-US&gl=US&ceid=US:en: 429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://news.google.com/rss/search%3Fq%3D401k%2BIRA%2Bwhen%253A3d%26hl%3Den-US%26gl%3DUS%26ceid%3DUS:en&hl=en-US&q=EgQDKp0VGOLiiNkGIjDc6A-8uNDkRhz682Zq8cZZjBuYmB4iBE0aWMnE2YYYLGPVV4jk8JLOtHZenc3dobEyAnJSWgFDYK2BscD5yfyG2QE
+2026-12-16 06:36:19,480 WARNING moneylab: RSS failed https://news.google.com/rss/search?q=small+business+when%3A3d&hl=en-US&gl=US&ceid=US:en: 429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://news.google.com/rss/search%3Fq%3Dsmall%2Bbusiness%2Bwhen%253A3d%26hl%3Den-US%26gl%3DUS%26ceid%3DUS:en&hl=en-US&q=EgQDKp0VGOLiiNkGIjAIwNvM8Spncitux3cEH_bHUHwfA1KMMtUwOxI5IRBeWbGte_y4qAQjUy6hPk30XL0yAnJSWgFDYLPT99fNu4bMfA
+2026-12-16 06:36:19,695 WARNING moneylab: Reddit personalfinance unavailable: 403 Client Error: Blocked for url: https://www.reddit.com/r/personalfinance/top.json?t=week&limit=15
+2026-12-16 06:36:19,753 WARNING moneylab: Reddit povertyfinance unavailable: 403 Client Error: Blocked for url: https://www.reddit.com/r/povertyfinance/top.json?t=week&limit=15
+2026-12-16 06:36:19,804 WARNING moneylab: Reddit investing unavailable: 403 Client Error: Blocked for url: https://www.reddit.com/r/investing/top.json?t=week&limit=15
+2026-12-16 06:36:19,851 WARNING moneylab: Reddit sidehustle unavailable: 403 Client Error: Blocked for url: https://www.reddit.com/r/sidehustle/top.json?t=week&limit=15
+2026-12-16 06:36:19,851 INFO moneylab: Signals: news=0 trends=10 reddit=0 youtube=0
+2026-12-16 06:39:16,097 INFO moneylab: LLM call 1 via gemini/gemini-flash-latest ok (3726 chars)
+2026-12-16 06:39:16,098 INFO moneylab: Topic chosen: How Credit Card Interest is Actually Calculated (The Daily Balance Trap) — Breaking down the exact APR to daily periodic rate formula with step-by-step visuals to reveal how interest compounds daily and why paying only the minimum balance keeps borrowers trapped.
+2026-12-16 06:39:16,100 ERROR moneylab: FAILED: Circular reference detected
+Traceback (most recent call last):
+  File "/home/runner/work/youtube-kinder-automation/youtube-kinder-automation/pipeline/run.py", line 61, in main
+    topic = step(cp, "topic", lambda: research.choose_topic(research.gather_signals()))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/youtube-kinder-automation/youtube-kinder-automation/pipeline/run.py", line 30, in step
+    save_checkpoint(cp)
+  File "/home/runner/work/youtube-kinder-automation/youtube-kinder-automation/pipeline/common.py", line 126, in save_checkpoint
+    checkpoint_path().write_text(json.dumps(cp, indent=2, ensure_ascii=False))
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/__init__.py", line 238, in dumps
+    **kw).encode(obj)
+          ^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/encoder.py", line 202, in encode
+    chunks = list(chunks)
+             ^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/encoder.py", line 432, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/encoder.py", line 326, in _iterencode_list
+    yield from chunks
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/encoder.py", line 341, in _iterencode_dict
+    raise ValueError("Circular reference detected")
+ValueError: Circular reference detected
+
