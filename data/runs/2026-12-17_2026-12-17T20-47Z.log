@@ -1,0 +1,37 @@
+2026-12-17 20:47:59,951 INFO moneylab: The Money Lab pipeline — mode=render_test date=2026-12-17
+2026-12-17 20:47:59,951 INFO moneylab: Step topic: start
+2026-12-17 20:48:04,336 WARNING moneylab: Reddit personalfinance unavailable: 403 Client Error: Blocked for url: https://www.reddit.com/r/personalfinance/top.json?t=week&limit=15
+2026-12-17 20:48:04,368 WARNING moneylab: Reddit povertyfinance unavailable: 403 Client Error: Blocked for url: https://www.reddit.com/r/povertyfinance/top.json?t=week&limit=15
+2026-12-17 20:48:04,402 WARNING moneylab: Reddit investing unavailable: 403 Client Error: Blocked for url: https://www.reddit.com/r/investing/top.json?t=week&limit=15
+2026-12-17 20:48:04,434 WARNING moneylab: Reddit sidehustle unavailable: 403 Client Error: Blocked for url: https://www.reddit.com/r/sidehustle/top.json?t=week&limit=15
+2026-12-17 20:48:04,435 INFO moneylab: Signals: news=60 trends=10 reddit=0 youtube=0
+2026-12-17 20:49:15,865 INFO moneylab: LLM call 1 via gemini/gemini-flash-latest ok (7403 chars)
+2026-12-17 20:49:15,866 INFO moneylab: Topic chosen: Where to Store Your Cash for 2027: Checking, HYSAs, or CDs? — A practical breakdown of how rising interest rates affect cash, explaining why keeping savings in traditional checking accounts loses money to inflation and how high-yield savings accounts and CDs actually work under FDIC insurance.
+2026-12-17 20:49:15,879 ERROR moneylab: FAILED: Circular reference detected
+Traceback (most recent call last):
+  File "/home/runner/work/youtube-kinder-automation/youtube-kinder-automation/pipeline/run.py", line 61, in main
+    topic = step(cp, "topic", lambda: research.choose_topic(research.gather_signals()))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/youtube-kinder-automation/youtube-kinder-automation/pipeline/run.py", line 30, in step
+    save_checkpoint(cp)
+  File "/home/runner/work/youtube-kinder-automation/youtube-kinder-automation/pipeline/common.py", line 126, in save_checkpoint
+    checkpoint_path().write_text(json.dumps(cp, indent=2, ensure_ascii=False))
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/__init__.py", line 238, in dumps
+    **kw).encode(obj)
+          ^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/encoder.py", line 202, in encode
+    chunks = list(chunks)
+             ^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/encoder.py", line 432, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/encoder.py", line 326, in _iterencode_list
+    yield from chunks
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/encoder.py", line 341, in _iterencode_dict
+    raise ValueError("Circular reference detected")
+ValueError: Circular reference detected
+
