@@ -1,0 +1,45 @@
+2026-12-18 18:09:45,986 INFO moneylab: The Money Lab pipeline — mode=render_test date=2026-12-18
+2026-12-18 18:09:45,986 INFO moneylab: Step topic: start
+2026-12-18 18:09:51,191 WARNING moneylab: Reddit personalfinance unavailable: 403 Client Error: Blocked for url: https://www.reddit.com/r/personalfinance/top.json?t=week&limit=15
+2026-12-18 18:09:51,277 WARNING moneylab: Reddit povertyfinance unavailable: 403 Client Error: Blocked for url: https://www.reddit.com/r/povertyfinance/top.json?t=week&limit=15
+2026-12-18 18:09:51,343 WARNING moneylab: Reddit investing unavailable: 403 Client Error: Blocked for url: https://www.reddit.com/r/investing/top.json?t=week&limit=15
+2026-12-18 18:09:51,448 WARNING moneylab: Reddit sidehustle unavailable: 403 Client Error: Blocked for url: https://www.reddit.com/r/sidehustle/top.json?t=week&limit=15
+2026-12-18 18:09:51,449 INFO moneylab: Signals: news=60 trends=10 reddit=0 youtube=0
+2026-12-18 18:09:53,659 WARNING moneylab: _post failed (gemini HTTP 503: [{
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "status": "UNAVAILABLE"
+  }
+}
+]), retry 1/3 in 20s
+2026-12-18 18:11:44,706 INFO moneylab: LLM call 1 via gemini/gemini-flash-latest ok (6306 chars)
+2026-12-18 18:11:44,706 INFO moneylab: Topic chosen: What to Do With a Year-End Bonus (The Financial Waterfall) — A clear, visual priority checklist for 18-35s receiving an extra paycheck or bonus: how to split it between emergency savings, toxic debt, and long-term investing without feeling deprived.
+2026-12-18 18:11:44,723 ERROR moneylab: FAILED: Circular reference detected
+Traceback (most recent call last):
+  File "/home/runner/work/youtube-kinder-automation/youtube-kinder-automation/pipeline/run.py", line 61, in main
+    topic = step(cp, "topic", lambda: research.choose_topic(research.gather_signals()))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/youtube-kinder-automation/youtube-kinder-automation/pipeline/run.py", line 30, in step
+    save_checkpoint(cp)
+  File "/home/runner/work/youtube-kinder-automation/youtube-kinder-automation/pipeline/common.py", line 126, in save_checkpoint
+    checkpoint_path().write_text(json.dumps(cp, indent=2, ensure_ascii=False))
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/__init__.py", line 238, in dumps
+    **kw).encode(obj)
+          ^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/encoder.py", line 202, in encode
+    chunks = list(chunks)
+             ^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/encoder.py", line 432, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/encoder.py", line 326, in _iterencode_list
+    yield from chunks
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/encoder.py", line 341, in _iterencode_dict
+    raise ValueError("Circular reference detected")
+ValueError: Circular reference detected
+
