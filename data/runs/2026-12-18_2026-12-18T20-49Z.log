@@ -1,0 +1,47 @@
+2026-12-18 20:49:34,816 INFO moneylab: The Money Lab pipeline — mode=render_test date=2026-12-18
+2026-12-18 20:49:34,816 INFO moneylab: Step topic: start
+2026-12-18 20:49:42,655 WARNING moneylab: RSS failed https://news.google.com/rss/search?q=personal+finance+when%3A3d&hl=en-US&gl=US&ceid=US:en: 503 Server Error: Service Unavailable for url: https://news.google.com/rss/search?q=personal+finance+when%3A3d&hl=en-US&gl=US&ceid=US:en
+2026-12-18 20:49:49,769 WARNING moneylab: RSS failed https://news.google.com/rss/search?q=investing+for+beginners+when%3A3d&hl=en-US&gl=US&ceid=US:en: 503 Server Error: Service Unavailable for url: https://news.google.com/rss/search?q=investing+for+beginners+when%3A3d&hl=en-US&gl=US&ceid=US:en
+2026-12-18 20:49:55,127 WARNING moneylab: RSS failed https://news.google.com/rss/search?q=stock+market+today+when%3A3d&hl=en-US&gl=US&ceid=US:en: 503 Server Error: Service Unavailable for url: https://news.google.com/rss/search?q=stock+market+today+when%3A3d&hl=en-US&gl=US&ceid=US:en
+2026-12-18 20:50:03,207 WARNING moneylab: RSS failed https://news.google.com/rss/search?q=interest+rates+Fed+when%3A3d&hl=en-US&gl=US&ceid=US:en: 503 Server Error: Service Unavailable for url: https://news.google.com/rss/search?q=interest+rates+Fed+when%3A3d&hl=en-US&gl=US&ceid=US:en
+2026-12-18 20:50:10,240 WARNING moneylab: RSS failed https://news.google.com/rss/search?q=inflation+consumers+when%3A3d&hl=en-US&gl=US&ceid=US:en: 503 Server Error: Service Unavailable for url: https://news.google.com/rss/search?q=inflation+consumers+when%3A3d&hl=en-US&gl=US&ceid=US:en
+2026-12-18 20:50:15,299 WARNING moneylab: RSS failed https://news.google.com/rss/search?q=side+hustle+when%3A3d&hl=en-US&gl=US&ceid=US:en: 503 Server Error: Service Unavailable for url: https://news.google.com/rss/search?q=side+hustle+when%3A3d&hl=en-US&gl=US&ceid=US:en
+2026-12-18 20:50:21,597 WARNING moneylab: RSS failed https://news.google.com/rss/search?q=credit+card+debt+when%3A3d&hl=en-US&gl=US&ceid=US:en: 503 Server Error: Service Unavailable for url: https://news.google.com/rss/search?q=credit+card+debt+when%3A3d&hl=en-US&gl=US&ceid=US:en
+2026-12-18 20:50:28,024 WARNING moneylab: RSS failed https://news.google.com/rss/search?q=student+loans+when%3A3d&hl=en-US&gl=US&ceid=US:en: 503 Server Error: Service Unavailable for url: https://news.google.com/rss/search?q=student+loans+when%3A3d&hl=en-US&gl=US&ceid=US:en
+2026-12-18 20:50:37,839 WARNING moneylab: RSS failed https://news.google.com/rss/search?q=401k+IRA+when%3A3d&hl=en-US&gl=US&ceid=US:en: 503 Server Error: Service Unavailable for url: https://news.google.com/rss/search?q=401k+IRA+when%3A3d&hl=en-US&gl=US&ceid=US:en
+2026-12-18 20:50:47,677 WARNING moneylab: RSS failed https://news.google.com/rss/search?q=small+business+when%3A3d&hl=en-US&gl=US&ceid=US:en: 503 Server Error: Service Unavailable for url: https://news.google.com/rss/search?q=small+business+when%3A3d&hl=en-US&gl=US&ceid=US:en
+2026-12-18 20:50:47,901 WARNING moneylab: Reddit personalfinance unavailable: 403 Client Error: Blocked for url: https://www.reddit.com/r/personalfinance/top.json?t=week&limit=15
+2026-12-18 20:50:47,954 WARNING moneylab: Reddit povertyfinance unavailable: 403 Client Error: Blocked for url: https://www.reddit.com/r/povertyfinance/top.json?t=week&limit=15
+2026-12-18 20:50:48,012 WARNING moneylab: Reddit investing unavailable: 403 Client Error: Blocked for url: https://www.reddit.com/r/investing/top.json?t=week&limit=15
+2026-12-18 20:50:48,069 WARNING moneylab: Reddit sidehustle unavailable: 403 Client Error: Blocked for url: https://www.reddit.com/r/sidehustle/top.json?t=week&limit=15
+2026-12-18 20:50:48,070 INFO moneylab: Signals: news=0 trends=10 reddit=0 youtube=0
+2026-12-18 20:52:58,253 INFO moneylab: LLM call 1 via gemini/gemini-flash-latest ok (3280 chars)
+2026-12-18 20:52:58,253 INFO moneylab: Topic chosen: How Credit Card Interest is Actually Calculated (And How to Avoid It) — A visual breakdown of average daily balance, compounding APR, and the true cost of paying only the minimum after holiday spending.
+2026-12-18 20:52:58,256 ERROR moneylab: FAILED: Circular reference detected
+Traceback (most recent call last):
+  File "/home/runner/work/youtube-kinder-automation/youtube-kinder-automation/pipeline/run.py", line 61, in main
+    topic = step(cp, "topic", lambda: research.choose_topic(research.gather_signals()))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/youtube-kinder-automation/youtube-kinder-automation/pipeline/run.py", line 30, in step
+    save_checkpoint(cp)
+  File "/home/runner/work/youtube-kinder-automation/youtube-kinder-automation/pipeline/common.py", line 126, in save_checkpoint
+    checkpoint_path().write_text(json.dumps(cp, indent=2, ensure_ascii=False))
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/__init__.py", line 238, in dumps
+    **kw).encode(obj)
+          ^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/encoder.py", line 202, in encode
+    chunks = list(chunks)
+             ^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/encoder.py", line 432, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/encoder.py", line 326, in _iterencode_list
+    yield from chunks
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/encoder.py", line 341, in _iterencode_dict
+    raise ValueError("Circular reference detected")
+ValueError: Circular reference detected
+
