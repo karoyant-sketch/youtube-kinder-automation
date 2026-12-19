@@ -1,0 +1,37 @@
+2026-12-19 19:58:04,548 INFO moneylab: The Money Lab pipeline — mode=render_test date=2026-12-19
+2026-12-19 19:58:04,549 INFO moneylab: Step topic: start
+2026-12-19 19:58:09,090 WARNING moneylab: Reddit personalfinance unavailable: 403 Client Error: Blocked for url: https://www.reddit.com/r/personalfinance/top.json?t=week&limit=15
+2026-12-19 19:58:09,123 WARNING moneylab: Reddit povertyfinance unavailable: 403 Client Error: Blocked for url: https://www.reddit.com/r/povertyfinance/top.json?t=week&limit=15
+2026-12-19 19:58:09,159 WARNING moneylab: Reddit investing unavailable: 403 Client Error: Blocked for url: https://www.reddit.com/r/investing/top.json?t=week&limit=15
+2026-12-19 19:58:09,186 WARNING moneylab: Reddit sidehustle unavailable: 403 Client Error: Blocked for url: https://www.reddit.com/r/sidehustle/top.json?t=week&limit=15
+2026-12-19 19:58:09,186 INFO moneylab: Signals: news=60 trends=10 reddit=0 youtube=0
+2026-12-19 20:00:24,877 INFO moneylab: LLM call 1 via gemini/gemini-flash-latest ok (6404 chars)
+2026-12-19 20:00:24,878 INFO moneylab: Topic chosen: What Is an ETF? How Beginners Can Own 500 Companies With One Share — Demystify broad-market index investing for beginners: break down what happens when you buy a single share of an ETF, how fractional shares work, what expense ratios actually cost you, and why owning the whole market beats picking individual stocks during major market rallies.
+2026-12-19 20:00:24,898 ERROR moneylab: FAILED: Circular reference detected
+Traceback (most recent call last):
+  File "/home/runner/work/youtube-kinder-automation/youtube-kinder-automation/pipeline/run.py", line 61, in main
+    topic = step(cp, "topic", lambda: research.choose_topic(research.gather_signals()))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/youtube-kinder-automation/youtube-kinder-automation/pipeline/run.py", line 30, in step
+    save_checkpoint(cp)
+  File "/home/runner/work/youtube-kinder-automation/youtube-kinder-automation/pipeline/common.py", line 126, in save_checkpoint
+    checkpoint_path().write_text(json.dumps(cp, indent=2, ensure_ascii=False))
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/__init__.py", line 238, in dumps
+    **kw).encode(obj)
+          ^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/encoder.py", line 202, in encode
+    chunks = list(chunks)
+             ^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/encoder.py", line 432, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/encoder.py", line 326, in _iterencode_list
+    yield from chunks
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/encoder.py", line 341, in _iterencode_dict
+    raise ValueError("Circular reference detected")
+ValueError: Circular reference detected
+
