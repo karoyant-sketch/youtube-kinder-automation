@@ -1,13 +1,13 @@
-2026-12-14 04:26:28,708 INFO moneylab: The Money Lab pipeline — mode=render_test date=2026-12-13
-2026-12-14 04:26:28,709 INFO moneylab: Step topic: start
-2026-12-14 04:26:33,377 WARNING moneylab: Reddit personalfinance unavailable: 403 Client Error: Blocked for url: https://www.reddit.com/r/personalfinance/top.json?t=week&limit=15
-2026-12-14 04:26:33,689 WARNING moneylab: Reddit povertyfinance unavailable: 403 Client Error: Blocked for url: https://www.reddit.com/r/povertyfinance/top.json?t=week&limit=15
-2026-12-14 04:26:34,000 WARNING moneylab: Reddit investing unavailable: 403 Client Error: Blocked for url: https://www.reddit.com/r/investing/top.json?t=week&limit=15
-2026-12-14 04:26:34,316 WARNING moneylab: Reddit sidehustle unavailable: 403 Client Error: Blocked for url: https://www.reddit.com/r/sidehustle/top.json?t=week&limit=15
-2026-12-14 04:26:34,317 INFO moneylab: Signals: news=60 trends=10 reddit=0 youtube=0
-2026-12-14 04:27:13,774 INFO moneylab: LLM call 1 via gemini/gemini-flash-latest ok (6158 chars)
-2026-12-14 04:27:13,774 INFO moneylab: Topic chosen: The Fed Just Raised Interest Rates to 4.25%: What It Actually Means for Your Money — A practical, zero-jargon breakdown of how the Federal Reserve's latest rate hike trickles down to your high-yield savings accounts, credit card interest, auto loans, and monthly budget.
-2026-12-14 04:27:13,821 ERROR moneylab: FAILED: Circular reference detected
+2026-12-23 19:37:58,808 INFO moneylab: The Money Lab pipeline — mode=render_test date=2026-12-23
+2026-12-23 19:37:58,809 INFO moneylab: Step topic: start
+2026-12-23 19:38:04,509 WARNING moneylab: Reddit personalfinance unavailable: 403 Client Error: Blocked for url: https://www.reddit.com/r/personalfinance/top.json?t=week&limit=15
+2026-12-23 19:38:04,561 WARNING moneylab: Reddit povertyfinance unavailable: 403 Client Error: Blocked for url: https://www.reddit.com/r/povertyfinance/top.json?t=week&limit=15
+2026-12-23 19:38:04,590 WARNING moneylab: Reddit investing unavailable: 403 Client Error: Blocked for url: https://www.reddit.com/r/investing/top.json?t=week&limit=15
+2026-12-23 19:38:04,620 WARNING moneylab: Reddit sidehustle unavailable: 403 Client Error: Blocked for url: https://www.reddit.com/r/sidehustle/top.json?t=week&limit=15
+2026-12-23 19:38:04,621 INFO moneylab: Signals: news=60 trends=10 reddit=0 youtube=0
+2026-12-23 19:38:51,289 INFO moneylab: LLM call 1 via gemini/gemini-flash-latest ok (6947 chars)
+2026-12-23 19:38:51,289 INFO moneylab: Topic chosen: Why the Fed Might Raise Rates in 2027 (And What It Means for Your Money) — Breaking down what 'sticky inflation' actually means for normal people: how another potential Fed rate hike impacts high-yield savings accounts, credit card debt, auto loans, and everyday buying power without economic jargon.
+2026-12-23 19:38:51,306 ERROR moneylab: FAILED: Circular reference detected
 Traceback (most recent call last):
   File "/home/runner/work/youtube-kinder-automation/youtube-kinder-automation/pipeline/run.py", line 61, in main
     topic = step(cp, "topic", lambda: research.choose_topic(research.gather_signals()))
