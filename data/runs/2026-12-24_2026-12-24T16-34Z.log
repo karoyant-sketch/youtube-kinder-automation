@@ -1,13 +1,13 @@
-2026-12-15 06:44:59,780 INFO moneylab: The Money Lab pipeline — mode=render_test date=2026-12-15
-2026-12-15 06:44:59,780 INFO moneylab: Step topic: start
-2026-12-15 06:45:04,319 WARNING moneylab: Reddit personalfinance unavailable: 403 Client Error: Blocked for url: https://www.reddit.com/r/personalfinance/top.json?t=week&limit=15
-2026-12-15 06:45:04,374 WARNING moneylab: Reddit povertyfinance unavailable: 403 Client Error: Blocked for url: https://www.reddit.com/r/povertyfinance/top.json?t=week&limit=15
-2026-12-15 06:45:04,428 WARNING moneylab: Reddit investing unavailable: 403 Client Error: Blocked for url: https://www.reddit.com/r/investing/top.json?t=week&limit=15
-2026-12-15 06:45:04,480 WARNING moneylab: Reddit sidehustle unavailable: 403 Client Error: Blocked for url: https://www.reddit.com/r/sidehustle/top.json?t=week&limit=15
-2026-12-15 06:45:04,481 INFO moneylab: Signals: news=60 trends=10 reddit=0 youtube=0
-2026-12-15 06:46:34,302 INFO moneylab: LLM call 1 via gemini/gemini-flash-latest ok (5607 chars)
-2026-12-15 06:46:34,303 INFO moneylab: Topic chosen: The 2027 Money Checklist: Key Limits, Brackets, and Rules Changing Next Month — An urgent, highly practical breakdown of official 2027 IRS numbers (401(k) limits, IRA caps, standard deduction, tax brackets) and the exact steps beginners should execute between mid-December and January 1.
-2026-12-15 06:46:34,318 ERROR moneylab: FAILED: Circular reference detected
+2026-12-24 16:34:01,209 INFO moneylab: The Money Lab pipeline — mode=render_test date=2026-12-24
+2026-12-24 16:34:01,210 INFO moneylab: Step topic: start
+2026-12-24 16:34:06,102 WARNING moneylab: Reddit personalfinance unavailable: 403 Client Error: Blocked for url: https://www.reddit.com/r/personalfinance/top.json?t=week&limit=15
+2026-12-24 16:34:06,214 WARNING moneylab: Reddit povertyfinance unavailable: 403 Client Error: Blocked for url: https://www.reddit.com/r/povertyfinance/top.json?t=week&limit=15
+2026-12-24 16:34:06,327 WARNING moneylab: Reddit investing unavailable: 403 Client Error: Blocked for url: https://www.reddit.com/r/investing/top.json?t=week&limit=15
+2026-12-24 16:34:06,430 WARNING moneylab: Reddit sidehustle unavailable: 403 Client Error: Blocked for url: https://www.reddit.com/r/sidehustle/top.json?t=week&limit=15
+2026-12-24 16:34:06,431 INFO moneylab: Signals: news=60 trends=10 reddit=0 youtube=0
+2026-12-24 16:36:35,164 INFO moneylab: LLM call 1 via gemini/gemini-flash-latest ok (6979 chars)
+2026-12-24 16:36:35,164 INFO moneylab: Topic chosen: The High-Yield Dividend Trap: Why Chasing Huge Yields Can Destroy Your Wealth — Using a viral real-world case study of a FIRE investor receiving $5,800/month while watching their portfolio drop from $750k to $375k, this video exposes how covered-call and ultra-high-yield ETFs work, why high yield is not free money, and why beginners should prioritize total return over tempting dividend yield.
+2026-12-24 16:36:35,181 ERROR moneylab: FAILED: Circular reference detected
 Traceback (most recent call last):
   File "/home/runner/work/youtube-kinder-automation/youtube-kinder-automation/pipeline/run.py", line 61, in main
     topic = step(cp, "topic", lambda: research.choose_topic(research.gather_signals()))
