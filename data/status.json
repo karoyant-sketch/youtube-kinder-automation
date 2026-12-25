@@ -1,7 +1,7 @@
 {
   "date": "2026-12-25",
   "state": "failed",
-  "updated_utc": "2026-12-25T16:41:59+00:00",
-  "github_run": "https://github.com/karoyant-sketch/youtube-kinder-automation/actions/runs/51815753871",
-  "error": "No LLM provider succeeded: gemini HTTP 503: [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n]"
+  "updated_utc": "2026-12-25T19:25:17+00:00",
+  "github_run": "https://github.com/karoyant-sketch/youtube-kinder-automation/actions/runs/51835547204",
+  "error": "No LLM provider succeeded: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=180)"
 }
