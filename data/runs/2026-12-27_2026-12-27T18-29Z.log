@@ -1,0 +1,26 @@
+2026-12-27 18:29:58,954 INFO moneylab: The Money Lab pipeline — mode=render_test date=2026-12-27
+2026-12-27 18:29:59,000 INFO moneylab: Step topic: start
+2026-12-27 18:30:03,347 WARNING moneylab: Reddit personalfinance unavailable: 403 Client Error: Blocked for url: https://www.reddit.com/r/personalfinance/top.json?t=week&limit=15
+2026-12-27 18:30:03,407 WARNING moneylab: Reddit povertyfinance unavailable: 403 Client Error: Blocked for url: https://www.reddit.com/r/povertyfinance/top.json?t=week&limit=15
+2026-12-27 18:30:03,471 WARNING moneylab: Reddit investing unavailable: 403 Client Error: Blocked for url: https://www.reddit.com/r/investing/top.json?t=week&limit=15
+2026-12-27 18:30:03,538 WARNING moneylab: Reddit sidehustle unavailable: 403 Client Error: Blocked for url: https://www.reddit.com/r/sidehustle/top.json?t=week&limit=15
+2026-12-27 18:30:03,538 INFO moneylab: Signals: news=60 trends=10 reddit=0 youtube=0
+2026-12-27 18:33:03,677 WARNING moneylab: LLM provider gemini failed: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=180)
+2026-12-27 18:33:03,677 ERROR moneylab: FAILED: No LLM provider succeeded: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=180)
+Traceback (most recent call last):
+  File "/home/runner/work/youtube-kinder-automation/youtube-kinder-automation/pipeline/run.py", line 61, in main
+    topic = step(cp, "topic", lambda: research.choose_topic(research.gather_signals()))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/youtube-kinder-automation/youtube-kinder-automation/pipeline/run.py", line 28, in step
+    result = fn()
+             ^^^^
+  File "/home/runner/work/youtube-kinder-automation/youtube-kinder-automation/pipeline/run.py", line 61, in <lambda>
+    topic = step(cp, "topic", lambda: research.choose_topic(research.gather_signals()))
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/youtube-kinder-automation/youtube-kinder-automation/pipeline/research.py", line 164, in choose_topic
+    result = llm.chat(
+             ^^^^^^^^^
+  File "/home/runner/work/youtube-kinder-automation/youtube-kinder-automation/pipeline/llm.py", line 55, in chat
+    raise RuntimeError(f"No LLM provider succeeded: {last_err}")
+RuntimeError: No LLM provider succeeded: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=180)
+
