@@ -1,13 +1,13 @@
-2026-12-19 17:40:16,219 INFO moneylab: The Money Lab pipeline — mode=render_test date=2026-12-19
-2026-12-19 17:40:16,220 INFO moneylab: Step topic: start
-2026-12-19 17:40:20,731 WARNING moneylab: Reddit personalfinance unavailable: 403 Client Error: Blocked for url: https://www.reddit.com/r/personalfinance/top.json?t=week&limit=15
-2026-12-19 17:40:20,761 WARNING moneylab: Reddit povertyfinance unavailable: 403 Client Error: Blocked for url: https://www.reddit.com/r/povertyfinance/top.json?t=week&limit=15
-2026-12-19 17:40:20,790 WARNING moneylab: Reddit investing unavailable: 403 Client Error: Blocked for url: https://www.reddit.com/r/investing/top.json?t=week&limit=15
-2026-12-19 17:40:20,830 WARNING moneylab: Reddit sidehustle unavailable: 403 Client Error: Blocked for url: https://www.reddit.com/r/sidehustle/top.json?t=week&limit=15
-2026-12-19 17:40:20,831 INFO moneylab: Signals: news=60 trends=10 reddit=0 youtube=0
-2026-12-19 17:41:03,636 INFO moneylab: LLM call 1 via gemini/gemini-flash-latest ok (6205 chars)
-2026-12-19 17:41:03,637 INFO moneylab: Topic chosen: ETF Investing Explained: How Beginners Can Own 500 Companies With One Share — Demystify exchange-traded funds without financial jargon: explain how a single fund holds hundreds of companies, how index tracking works, why expense ratios matter, and why this simple strategy outperforms picking individual stocks for most beginners.
-2026-12-19 17:41:03,650 ERROR moneylab: FAILED: Circular reference detected
+2026-12-29 20:48:46,451 INFO moneylab: The Money Lab pipeline — mode=render_test date=2026-12-29
+2026-12-29 20:48:46,451 INFO moneylab: Step topic: start
+2026-12-29 20:48:51,158 WARNING moneylab: Reddit personalfinance unavailable: 403 Client Error: Blocked for url: https://www.reddit.com/r/personalfinance/top.json?t=week&limit=15
+2026-12-29 20:48:51,187 WARNING moneylab: Reddit povertyfinance unavailable: 403 Client Error: Blocked for url: https://www.reddit.com/r/povertyfinance/top.json?t=week&limit=15
+2026-12-29 20:48:51,220 WARNING moneylab: Reddit investing unavailable: 403 Client Error: Blocked for url: https://www.reddit.com/r/investing/top.json?t=week&limit=15
+2026-12-29 20:48:51,248 WARNING moneylab: Reddit sidehustle unavailable: 403 Client Error: Blocked for url: https://www.reddit.com/r/sidehustle/top.json?t=week&limit=15
+2026-12-29 20:48:51,249 INFO moneylab: Signals: news=60 trends=10 reddit=0 youtube=0
+2026-12-29 20:49:46,714 INFO moneylab: LLM call 1 via gemini/gemini-flash-latest ok (6764 chars)
+2026-12-29 20:49:46,715 INFO moneylab: Topic chosen: The Government’s Free Retirement Match: How the 2027 Saver's Match Works — A clear, actionable breakdown of the new federal Saver's Match program rolling out under SECURE 2.0: who qualifies, how it replaces the old nonrefundable tax credit with up to $1,000 in direct government matching funds into a retirement account, and how beginners can prepare their accounts before the launch.
+2026-12-29 20:49:46,730 ERROR moneylab: FAILED: Circular reference detected
 Traceback (most recent call last):
   File "/home/runner/work/youtube-kinder-automation/youtube-kinder-automation/pipeline/run.py", line 61, in main
     topic = step(cp, "topic", lambda: research.choose_topic(research.gather_signals()))
