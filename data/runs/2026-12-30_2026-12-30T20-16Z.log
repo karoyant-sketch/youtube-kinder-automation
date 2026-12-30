@@ -1,0 +1,40 @@
+2026-12-30 20:16:44,947 INFO moneylab: The Money Lab pipeline — mode=render_test date=2026-12-30
+2026-12-30 20:16:44,947 INFO moneylab: Step topic: start
+2026-12-30 20:16:47,524 WARNING moneylab: RSS failed https://news.google.com/rss/search?q=side+hustle+when%3A3d&hl=en-US&gl=US&ceid=US:en: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=side+hustle+when%3A3d&hl=en-US&gl=US&ceid=US:en
+2026-12-30 20:16:48,239 WARNING moneylab: RSS failed https://news.google.com/rss/search?q=student+loans+when%3A3d&hl=en-US&gl=US&ceid=US:en: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=student+loans+when%3A3d&hl=en-US&gl=US&ceid=US:en
+2026-12-30 20:16:49,023 WARNING moneylab: RSS failed https://news.google.com/rss/search?q=small+business+when%3A3d&hl=en-US&gl=US&ceid=US:en: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=small+business+when%3A3d&hl=en-US&gl=US&ceid=US:en
+2026-12-30 20:16:49,310 WARNING moneylab: Reddit personalfinance unavailable: 403 Client Error: Blocked for url: https://www.reddit.com/r/personalfinance/top.json?t=week&limit=15
+2026-12-30 20:16:49,382 WARNING moneylab: Reddit povertyfinance unavailable: 403 Client Error: Blocked for url: https://www.reddit.com/r/povertyfinance/top.json?t=week&limit=15
+2026-12-30 20:16:49,456 WARNING moneylab: Reddit investing unavailable: 403 Client Error: Blocked for url: https://www.reddit.com/r/investing/top.json?t=week&limit=15
+2026-12-30 20:16:49,522 WARNING moneylab: Reddit sidehustle unavailable: 403 Client Error: Blocked for url: https://www.reddit.com/r/sidehustle/top.json?t=week&limit=15
+2026-12-30 20:16:49,522 INFO moneylab: Signals: news=42 trends=10 reddit=0 youtube=0
+2026-12-30 20:17:39,128 INFO moneylab: LLM call 1 via gemini/gemini-flash-latest ok (7014 chars)
+2026-12-30 20:17:39,128 INFO moneylab: Topic chosen: How to Start Investing with $100 a Month in 2027 — Demystify index fund investing for young beginners entering the new year. Break down the realistic compound growth of $100/month, explain broad-market ETFs vs. picking single stocks, and show how automated fractional share investing protects beginners from high fees and market noise.
+2026-12-30 20:17:39,136 ERROR moneylab: FAILED: Circular reference detected
+Traceback (most recent call last):
+  File "/home/runner/work/youtube-kinder-automation/youtube-kinder-automation/pipeline/run.py", line 61, in main
+    topic = step(cp, "topic", lambda: research.choose_topic(research.gather_signals()))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/youtube-kinder-automation/youtube-kinder-automation/pipeline/run.py", line 30, in step
+    save_checkpoint(cp)
+  File "/home/runner/work/youtube-kinder-automation/youtube-kinder-automation/pipeline/common.py", line 126, in save_checkpoint
+    checkpoint_path().write_text(json.dumps(cp, indent=2, ensure_ascii=False))
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/__init__.py", line 238, in dumps
+    **kw).encode(obj)
+          ^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/encoder.py", line 202, in encode
+    chunks = list(chunks)
+             ^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/encoder.py", line 432, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/encoder.py", line 326, in _iterencode_list
+    yield from chunks
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/encoder.py", line 341, in _iterencode_dict
+    raise ValueError("Circular reference detected")
+ValueError: Circular reference detected
+
