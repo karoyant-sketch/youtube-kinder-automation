@@ -1,13 +1,13 @@
-2026-12-22 21:41:57,243 INFO moneylab: The Money Lab pipeline — mode=render_test date=2026-12-22
-2026-12-22 21:41:57,243 INFO moneylab: Step topic: start
-2026-12-22 21:42:01,587 WARNING moneylab: Reddit personalfinance unavailable: 403 Client Error: Blocked for url: https://www.reddit.com/r/personalfinance/top.json?t=week&limit=15
-2026-12-22 21:42:01,625 WARNING moneylab: Reddit povertyfinance unavailable: 403 Client Error: Blocked for url: https://www.reddit.com/r/povertyfinance/top.json?t=week&limit=15
-2026-12-22 21:42:01,673 WARNING moneylab: Reddit investing unavailable: 403 Client Error: Blocked for url: https://www.reddit.com/r/investing/top.json?t=week&limit=15
-2026-12-22 21:42:01,717 WARNING moneylab: Reddit sidehustle unavailable: 403 Client Error: Blocked for url: https://www.reddit.com/r/sidehustle/top.json?t=week&limit=15
-2026-12-22 21:42:01,718 INFO moneylab: Signals: news=60 trends=10 reddit=0 youtube=0
-2026-12-22 21:42:40,554 INFO moneylab: LLM call 1 via gemini/gemini-flash-latest ok (6875 chars)
-2026-12-22 21:42:40,555 INFO moneylab: Topic chosen: Why Credit Card Companies Fight Rate Caps (And How Card Interest Actually Works) — A transparent look at the mechanics of average daily balance compounding, why minimum payments keep borrowers trapped, and the business model behind 25%+ APR consumer debt.
-2026-12-22 21:42:40,569 ERROR moneylab: FAILED: Circular reference detected
+2027-01-01 22:27:55,727 INFO moneylab: The Money Lab pipeline — mode=render_test date=2027-01-01
+2027-01-01 22:27:55,727 INFO moneylab: Step topic: start
+2027-01-01 22:28:00,521 WARNING moneylab: Reddit personalfinance unavailable: 403 Client Error: Blocked for url: https://www.reddit.com/r/personalfinance/top.json?t=week&limit=15
+2027-01-01 22:28:00,577 WARNING moneylab: Reddit povertyfinance unavailable: 403 Client Error: Blocked for url: https://www.reddit.com/r/povertyfinance/top.json?t=week&limit=15
+2027-01-01 22:28:00,630 WARNING moneylab: Reddit investing unavailable: 403 Client Error: Blocked for url: https://www.reddit.com/r/investing/top.json?t=week&limit=15
+2027-01-01 22:28:00,690 WARNING moneylab: Reddit sidehustle unavailable: 403 Client Error: Blocked for url: https://www.reddit.com/r/sidehustle/top.json?t=week&limit=15
+2027-01-01 22:28:00,691 INFO moneylab: Signals: news=60 trends=10 reddit=0 youtube=0
+2027-01-01 22:29:22,907 INFO moneylab: LLM call 1 via gemini/gemini-flash-latest ok (7141 chars)
+2027-01-01 22:29:22,908 INFO moneylab: Topic chosen: How You Actually Stack Up Financially in 2027 (Average vs Median by Age) — Demystifying peer wealth comparisons for 20-to-35-year-olds: why average net worth is skewed by top earners, what the real median savings benchmarks are, and how to track realistic financial milestones without panic.
+2027-01-01 22:29:22,923 ERROR moneylab: FAILED: Circular reference detected
 Traceback (most recent call last):
   File "/home/runner/work/youtube-kinder-automation/youtube-kinder-automation/pipeline/run.py", line 61, in main
     topic = step(cp, "topic", lambda: research.choose_topic(research.gather_signals()))
